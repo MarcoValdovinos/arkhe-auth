@@ -8,12 +8,13 @@ version = "1.1.2"
 description = "Forensic Human-AI Attribution Protocol"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "ARKHE-ZERO"}]
 dependencies = ["cryptography>=41.0.0"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    
 ]
 
 [project.scripts]
@@ -26,4 +27,4 @@ Homepage = "https://github.com/MarcoValdovinos/arkhe-auth"
 py-modules = ["launcher"]
 
 [tool.setuptools.packages.find]
-include = ["core*"]
+include = ["core*", "arkhe_auth*"]

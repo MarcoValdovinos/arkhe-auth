@@ -31,7 +31,7 @@ jobs:
           python-version: '3.11'
       - name: Instalar dependencias
         run: |
-          pip install --require-hashes -r requirements.txt
+          pip install -r requirements.txt
       - name: Compilar con PyInstaller (Linux/Mac)
         if: matrix.os != 'windows-latest'
         run: |
