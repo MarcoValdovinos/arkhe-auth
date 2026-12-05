@@ -1,0 +1,95 @@
+{
+  "project_name": "ARKHE-AUTH",
+  "description": "Post-Quantum Human-AI Attribution Protocol. Cryptographic proof of what an AI agent did, when, and who authorized it.",
+  "project_url": "https://marcovaldovinos.github.io/arkhe-auth/",
+  "repository_url": "https://github.com/MarcoValdovinos/arkhe-auth",
+  "license": "MIT",
+  "languages": ["Python", "Shell", "YAML", "Solidity"],
+
+  "baseline-3": {
+    "OSPS-AC-04.02": {
+      "status": "Met",
+      "justification": "All GitHub Actions workflows explicitly set minimal permissions. Top-level 'contents: read' and job-level elevation only for id-token, security-events, and attestations where required. See .github/workflows/."
+    },
+    "OSPS-BR-01.04": {
+      "status": "Met",
+      "justification": "Workflow inputs are validated. No untrusted 'workflow_dispatch' inputs are used without sanitization. See .github/workflows/."
+    },
+    "OSPS-BR-02.02": {
+      "status": "Met",
+      "justification": "Every release asset is tagged with the release version (v1.1.2). Assets follow the naming pattern arkhe-vX.Y.Z.tar.gz, arkhe-vX.Y.Z.tar.gz.sigstore.json, and SHA256SUMS. See https://github.com/MarcoValdovinos/arkhe-auth/releases"
+    },
+    "OSPS-BR-07.02": {
+      "status": "Met",
+      "justification": "Secrets are stored in GitHub Actions secrets, never hard-coded. .gitignore excludes .env and key files. Pre-commit gitleaks hook prevents commits. See SECURITY.md."
+    },
+    "OSPS-DO-03.01": {
+      "status": "Met",
+      "justification": "Release verification instructions are in README.md and the project website (https://marcovaldovinos.github.io/arkhe-auth/). Commands include sha256sum -c and cosign verify-blob."
+    },
+    "OSPS-DO-03.02": {
+      "status": "Met",
+      "justification": "Release author identity is verified via GPG signature (ARKHE-CI-SIGN) and sigstore certificate. Instructions are in README.md and SECURITY.md."
+    },
+    "OSPS-DO-04.01": {
+      "status": "Met",
+      "justification": "Support scope is documented in SECURITY.md: supported versions are 1.x.x, with 72-hour acknowledgment and 60-day fix timeline. See SECURITY.md#supported-versions."
+    },
+    "OSPS-DO-05.01": {
+      "status": "Met",
+      "justification": "Security update policy is in SECURITY.md: versions < 1.0 are no longer supported. See SECURITY.md#supported-versions."
+    },
+    "OSPS-GV-04.01": {
+      "status": "Met",
+      "justification": "Branch protection requires 1 human approval and 4 status checks before merge. Collaborator permissions are assigned manually via GitHub. See branch protection settings."
+    },
+    "OSPS-QA-02.02": {
+      "status": "Met",
+      "justification": "An SBOM is generated at build time via GitHub Actions and included in releases. See .github/workflows/release.yml."
+    },
+    "OSPS-QA-04.02": {
+      "status": "N/A",
+      "justification": "The project consists of a single repository. No subprojects are compiled into the release."
+    },
+    "OSPS-QA-06.02": {
+      "status": "Met",
+      "justification": "Test instructions are in CONTRIBUTING.md: run pytest -v tests/ locally. CI runs on every push via .github/workflows/test.yml."
+    },
+    "OSPS-QA-06.03": {
+      "status": "Met",
+      "justification": "CONTRIBUTING.md states: 'New functionality must include tests before merging.' Enforced by branch protection requiring CI to pass."
+    },
+    "OSPS-QA-07.01": {
+      "status": "Met",
+      "justification": "Branch protection on main requires 1 non-author human approval (required_approving_review_count: 1). See GitHub branch protection settings."
+    },
+    "OSPS-SA-03.02": {
+      "status": "Met",
+      "justification": "Threat model and attack surface analysis are documented in docs/THREAT_MODEL.md, covering assets, adversaries, trust boundaries, and mitigations."
+    },
+    "OSPS-VM-04.02": {
+      "status": "N/A",
+      "justification": "No VEX document is currently published. No vulnerabilities requiring VEX have been reported."
+    },
+    "OSPS-VM-05.01": {
+      "status": "Met",
+      "justification": "Remediation policy for SCA findings is documented in SECURITY.md: critical vulnerabilities fixed within 60 days. Dependabot and CodeQL run continuously."
+    },
+    "OSPS-VM-05.02": {
+      "status": "Met",
+      "justification": "CodeQL and Dependabot are required status checks before any release. See .github/workflows/codeql.yml and .github/dependabot.yml."
+    },
+    "OSPS-VM-05.03": {
+      "status": "Met",
+      "justification": "Dependabot automatically scans dependencies on every push. CodeQL scans for vulnerabilities. See .github/dependabot.yml."
+    },
+    "OSPS-VM-06.01": {
+      "status": "Met",
+      "justification": "SAST remediation policy is documented in SECURITY.md: all medium+ severity findings fixed before release. CodeQL runs on every push."
+    },
+    "OSPS-VM-06.02": {
+      "status": "Met",
+      "justification": "CodeQL SAST is a required status check before merge. See .github/workflows/codeql.yml and branch protection settings."
+    }
+  }
+}
