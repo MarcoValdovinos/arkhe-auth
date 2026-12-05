@@ -1,4 +1,4 @@
-#!/bin/bash
-set -e
-cd $SRC/repo
-compile_python_fuzzer fuzz_sign.py
+#!/bin/bash -eux
+pip install -r .clusterfuzzlite/requirements-fuzz.txt
+mkdir -p 
+cp tests/test_fuzz.py /
