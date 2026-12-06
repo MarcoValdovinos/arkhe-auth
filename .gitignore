@@ -37,3 +37,13 @@ main
 dist/
 build-out/*
 !build-out/.gitkeep
+
+# ARKHE 2.0 artifacts
+arkhe-audit.jsonl
+attestation.json
+*.ots
+test.txt
+test.txt.sig
+ots-test.txt
+ots-test.txt.ots
+arkhe-key.pem.pub
