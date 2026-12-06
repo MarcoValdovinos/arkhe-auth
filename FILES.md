@@ -68,3 +68,21 @@ Before creating a new file, ask:
 3. Is it documented here?
 
 If not, update this file in the same commit.
+
+## scripts/
+
+Utility scripts that are NOT part of the package. They are run manually by maintainers:
+
+| File | Purpose |
+|---|---|
+| `scripts/check_merkle.py` | Verify Merkle tree hashes |
+| `scripts/connect_audit.py` | Connect to audit log |
+| `scripts/final_audit.py` | Run final audit |
+| `scripts/fuzz_sign.py` | Fuzz signature verification |
+| `scripts/make_trace.py` | Generate traceability manifest |
+| `scripts/save_audit.py` | Save audit results |
+| `scripts/update_version.py` | Bump version in pyproject.toml |
+| `scripts/verify_audit.py` | Verify audit integrity |
+| `scripts/verify_final.py` | Final verification |
+
+Scripts in this directory are **excluded from the PyPI package** (not in `packages` or `py-modules`).
