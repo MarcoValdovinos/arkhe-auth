@@ -1,0 +1,35 @@
+#!/data/data/com.termux/files/usr/bin/bash
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE")
+
+# Permitir merge y revert automáticos
+if echo "$FIRST_LINE" | grep -qE "^(Merge|Revert|fixup!|squash!)"; then
+    exit 0
+fi
+
+# Validar formato: type(scope): description
+PATTERN='^(feat|fix|docs|style|refactor|test|chore|ci|build|perf|security|revert)(\([a-z0-9-]+\))?: .{1,72}$'
+
+if ! echo "$FIRST_LINE" | grep -qE "$PATTERN"; then
+    echo ""
+    echo "❌ COMMIT RECHAZADO"
+    echo ""
+    echo "Formato requerido: <type>(<scope>): <description>"
+    echo ""
+    echo "Types válidos: feat, fix, docs, style, refactor, test, chore, ci, build, perf, security, revert"
+    echo "Scopes válidos: cli, crypto, core, docs, ci, deps, legal, forense, pypi"
+    echo ""
+    echo "Ejemplo: feat(cli): add --json output to verify command"
+    echo ""
+    echo "Tu mensaje fue: $FIRST_LINE"
+    echo ""
+    exit 1
+fi
+
+# Validar longitud
+if [ ${#FIRST_LINE} -gt 72 ]; then
+    echo "❌ COMMIT RECHAZADO: primera línea > 72 caracteres (${#FIRST_LINE})"
+    exit 1
+fi
+
+exit 0
