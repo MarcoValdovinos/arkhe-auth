@@ -47,3 +47,7 @@ test.txt.sig
 ots-test.txt
 ots-test.txt.ots
 arkhe-key.pem.pub
+arkhe-key-pq.pem
+arkhe-key-pq.pem.pub
+pq-test.txt
+pq-test.txt.sig

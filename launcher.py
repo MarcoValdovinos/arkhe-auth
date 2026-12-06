@@ -97,17 +97,24 @@ def cmd_sign(a):
     kp = Path(a.key); msg = f.read_bytes()
     if a.pq:
         if not have_pq():
-            print("ERROR: pip install liboqs-python (no disponible en Termux ARM)"); return 1
+            print("ERROR: pip install liboqs-python"); return 1
         import oqs
-        signer = oqs.Signature("ML-DSA-87")
-        if kp.exists():
-            signer = oqs.Signature("ML-DSA-87", kp.read_bytes())
-            pub = signer.export_public_key()
+        # Use a separate key file for ML-DSA-87
+        pq_key = Path(str(kp).replace(".pem", "-pq.pem"))
+        pq_pub = Path(str(pq_key) + ".pub")
+        if pq_key.exists() and pq_pub.exists():
+            sk = pq_key.read_bytes()
+            if len(sk) != 4896:
+                print(f"ERROR: {pq_key} is not a valid ML-DSA-87 key (got {len(sk)} bytes, expected 4896)")
+                print(f"  Delete it and try again: rm {pq_key} {pq_pub}")
+                return 1
+            signer = oqs.Signature("ML-DSA-87", sk)
         else:
+            signer = oqs.Signature("ML-DSA-87")
             pub = signer.generate_keypair()
-            kp.write_bytes(signer.export_secret_key())
-            Path(str(kp) + ".pub").write_bytes(pub)
-            print(f"Generated ML-DSA-87 keypair: {kp}")
+            pq_key.write_bytes(signer.export_secret_key())
+            pq_pub.write_bytes(pub)
+            print(f"Generated ML-DSA-87 keypair: {pq_key}")
         sig = signer.sign(msg); algo = "ML-DSA-87"
     else:
         if not have_classical(): print("ERROR: pip install cryptography"); return 1
@@ -135,7 +142,8 @@ def cmd_verify(a):
     if a.pq:
         if not have_pq(): print("ERROR: liboqs not installed"); return 1
         import oqs
-        pub_path = Path(str(k) + ".pub")
+        pq_key = Path(str(k).replace(".pem", "-pq.pem"))
+        pub_path = Path(str(pq_key) + ".pub")
         if not pub_path.exists(): print(f"ERROR: {pub_path} not found"); return 1
         valid = oqs.Signature("ML-DSA-87").verify(msg, sig, pub_path.read_bytes())
     else:
