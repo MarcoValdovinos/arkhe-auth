@@ -1,10 +1,22 @@
 cff-version: 1.2.0
-title: ARKHE-AUTH
-message: "Si usas este software, citanos asi."
-type: software
+message: "If you use ARKHE-AUTH in your research, please cite:"
 authors:
-    - family-names: "ROJAS VALDOVINOS"
+  - family-names: "Rojas Valdovinos"
     given-names: "Marco Antonio"
     alias: "ARKHE-ZERO"
-license: CC-BY-NC-ND-4.0
-repository-code: "https://github.com/MarcoValdovinos/ARKHE-AUTH--_-"
+    affiliation: "ARKHE-VAULT-GLOBAL"
+title: "ARKHE-AUTH: Post-Quantum Human-AI Attribution Protocol"
+version: 1.1.2
+date-released: "2026-12-05"
+url: "https://github.com/MarcoValdovinos/arkhe-auth"
+repository-code: "https://github.com/MarcoValdovinos/arkhe-auth"
+license: MIT
+keywords:
+  - post-quantum
+  - attribution
+  - human-ai
+  - cryptography
+  - audit
+  - ed25519
+  - ml-dsa
+  - ml-kem
