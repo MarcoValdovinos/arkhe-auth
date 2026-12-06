@@ -1,0 +1,13 @@
+# Global owner
+* @MarcoValdovinos
+
+# Security-critical files
+/SECURITY.md @MarcoValdovinos
+/src/crypto/ @MarcoValdovinos
+/src/core/ @MarcoValdovinos
+
+# Workflows
+/.github/workflows/ @MarcoValdovinos
+
+# Documentation
+/docs/ @MarcoValdovinos
