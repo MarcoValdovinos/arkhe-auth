@@ -64,10 +64,12 @@ async function verificarFirma(){
   const sigF=document.getElementById('fSig').files[0]; const docF=document.getElementById('fDoc2').files[0];
   const box=document.getElementById('r2');
   if(!sigF||!docF){box.className='card limon'; box.innerHTML='🟡 LIMON: Te faltan archivos. Sube .sig y .sha256.'; return;}
-  if(sigF.size!==88){box.className='card limon'; box.innerHTML='🟡 LIMON: La firma debe medir 88 bytes. Esta mide '+sigF.size; return;}
+  if(sigF.size!==88 && sigF.size!==64){box.className='card limon'; box.innerHTML='🟡 LIMON: La firma debe medir 88 bytes. Esta mide '+sigF.size; return;}
   const pubBytes=new Uint8Array(PUB.match(/.{1,2}/g).map(h=>parseInt(h,16)));
   const key=await crypto.subtle.importKey('raw',pubBytes,{name:'Ed25519'},false,['verify']);
-  const ok=await crypto.subtle.verify({name:'Ed25519'},key,await sigF.arrayBuffer(),await docF.arrayBuffer());
+  let sigBytes = new Uint8Array(await sigF.arrayBuffer());
+  try{ const txt = new TextDecoder().decode(sigBytes).trim(); const bin = Uint8Array.from(atob(txt), c=>c.charCodeAt(0)); if(bin.length===64) sigBytes = bin; }catch(e){}
+  const ok=await crypto.subtle.verify({name:'Ed25519'},key,sigBytes,await docF.arrayBuffer());
   box.className=ok?'card ok':'card bad'; box.innerHTML=ok?'✅ SELLO VERIFICADO — La firma corresponde a la llave pública y al documento.':'❌ SELLO NO VERIFICADO — La firma no corresponde a este documento o a esta llave.';
  }catch(err){const box=document.getElementById('r2'); box.className='card limon'; box.innerHTML='🟡 LIMON: Tu navegador no pudo verificar Ed25519. Error: '+err.message+' — Usa la huella del Paso 2 + OTS del Paso 4.';}
 }
