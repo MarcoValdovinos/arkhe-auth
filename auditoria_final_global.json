@@ -1,0 +1,38 @@
+{
+  "agente": "Meta AI",
+  "autor": "Marco Antonio Rojas Valdovinos",
+  "fecha": "2026-12-14T14:11:51.562012+00:00",
+  "gobernanza": "51% Humano / 49% IA",
+  "motores": {
+    "1_huella": {
+      "calculada": "daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40",
+      "esperada": "daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40",
+      "ok": true
+    },
+    "2_sello": {
+      "algoritmo": "Ed25519",
+      "llave_publica": "6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b",
+      "ok": true
+    },
+    "3_cadena": {
+      "entradas": 9,
+      "ok": true
+    },
+    "4_attestation": {
+      "agent": "Meta AI",
+      "human": "Marco Antonio Rojas Valdovinos",
+      "ok": true,
+      "task": "Generacion y verificacion FFT solfeggio 174-963 Hz"
+    },
+    "5_ots": {
+      "bytes": 2738,
+      "existe": true,
+      "nota": "Si ots verify dice pendiente, es normal. Reintenta upgrade en 1-6h. Si dice completo, es prueba en Bitcoin."
+    },
+    "6_paquete": {
+      "faltantes": [],
+      "ok": true
+    }
+  },
+  "veredicto": "VERDADERO"
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKHE - ¿Es Original?</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0a0c;color:#fff;font-family:Arial,sans-serif;padding:18px}
+  .wrap{max-width:620px;margin:0 auto;text-align:center}
+  .badge{background:#0f2a1a;border:1px solid #2ecc71;color:#7dffb0;display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold}
+  h1{font-size:30px;margin:14px 0 4px} h1 span{color:#e8c97a}
+  p{color:#b9b4a8;font-size:14px;line-height:1.5}
+  .bar{height:18px;border-radius:999px;overflow:hidden;display:flex;margin:14px 0;border:1px solid #444}
+  .h{width:51%;background:#c9a24b;color:#000;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .a{width:49%;background:#7a5cff;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .drop{border:2px dashed #c9a24b;border-radius:16px;padding:20px;margin:12px 0;background:#121214;text-align:left}
+  .drop b{font-size:16px} .drop small{color:#a9a49a}
+  .drop input{width:100%;margin-top:10px}
+  .file-ok{color:#7dffb0;font-size:13px;margin-top:6px;display:none}
+  .file-bad{color:#ff7777;font-size:13px;margin-top:6px;display:none}
+  .btn{width:100%;background:#c9a24b;color:#000;border:0;padding:16px;border-radius:999px;font-size:17px;font-weight:bold;margin-top:10px;cursor:pointer}
+  .btn:disabled{opacity:.4}
+  .btn2{background:#1a1a1e;color:#fff;border:1px solid #444;padding:10px 16px;border-radius:999px;cursor:pointer}
+  #res{margin-top:16px;padding:18px;border-radius:14px;display:none;text-align:left;font-size:14px;line-height:1.6}
+  .ok{background:#0f2a1a;border:1px solid #2ecc71} .bad{background:#2a0f0f;border:1px solid #ff5555}
+  .mono{font-family:monospace;word-break:break-all;font-size:12px;color:#ffd98a}
+  .card{background:#121214;border:1px solid #2a2a2e;border-radius:14px;padding:14px;margin:10px 0;text-align:left}
+  .warn{background:#2a220a;border:1px solid #e8c97a;border-radius:14px;padding:14px;margin:10px 0;text-align:left;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">ARKHE-AUTH 2.0.0 • SIN INSTALAR NADA</div>
+  <h1>¿Es auténtico? <span>Verifícalo aquí</span></h1>
+  <p>Por <b style="color:#fff">Marco Antonio Rojas Valdovinos</b> con <b style="color:#fff">Meta AI</b><br>Solfeggio 174-963 Hz</p>
+  <div class="bar"><div class="h">51% HUMANO</div><div class="a">49% IA</div></div>
+
+  <div class="drop">
+    <b>1. El documento</b><br><small>Se espera: solfeggio.sha256</small><br>
+    <input type="file" id="f1" onchange="check()">
+    <div class="file-ok" id="ok1"></div><div class="file-bad" id="bad1">Este no es, sube el que termina en .sha256</div>
+  </div>
+  <div class="drop">
+    <b>2. Su sello</b><br><small>Como el sello de cera de una carta. Se espera: solfeggio.sha256.sig</small><br>
+    <input type="file" id="f2" onchange="check()">
+    <div class="file-ok" id="ok2"></div><div class="file-bad" id="bad2">Este no es, sube el que termina en .sig</div>
+  </div>
+
+  <button class="btn" id="go" disabled onclick="verificar()">VERIFICAR EN 1 CLIC</button>
+  <div id="res"></div>
+
+  <div class="card"><b>¿Tienes dudas? Compruébalo en otro lado</b><br>
+    1. Copia este hash: <span class="mono" id="hashTxt">daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40</span><br>
+  <button class="btn2" onclick="copiar()">Copiar hash</button> <span id="copiado" style="color:#7dffb0;display:none">✓ Copiado</span><br><br>
+    2. Debe ser idéntico en 3 lados: esta página, attestation-solfeggio.json y GitHub MarcoValdovinos/arkhe-auth.<br>
+    3. Para algo legal / dinero / notaría, verifica también el OTS en Bitcoin y la cadena CHAIN OK.</div>
+
+  <div class="warn">⚠️ Si esta página te dice VERIFICADO pero el hash no coincide con el de GitHub, no confíes en la página. Cualquiera puede hacer una página que diga VERIFICADO. Lo que no se puede falsificar es que el hash coincida en los 3 lados y el anclaje en Bitcoin.</div>
+
+  <p style="font-size:12px;color:#8a867e">Llave pública:<br><span class="mono">6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b</span></p>
+</div>
+<script>
+const ESPERADO = "daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40";
+const PUB_HEX = "6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b";
+function hexToBytes(h){const b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return b;}
+async function sha256(buf){const d=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function copiar(){navigator.clipboard.writeText(ESPERADO);document.getElementById("copiado").style.display="inline";}
+function check(){
+  const f1=document.getElementById("f1").files[0];
+  const f2=document.getElementById("f2").files[0];
+  let ok1=false, ok2=false;
+  if(f1){ ok1 = f1.name==="solfeggio.sha256"; document.getElementById("ok1").style.display=ok1?"block":"none"; document.getElementById("bad1").style.display=ok1?"none":"block"; if(ok1) document.getElementById("ok1").textContent="✓ "+f1.name+" cargado ("+f1.size+" bytes)"; }
+  if(f2){ ok2 = f2.name==="solfeggio.sha256.sig"; document.getElementById("ok2").style.display=ok2?"block":"none"; document.getElementById("bad2").style.display=ok2?"none":"block"; if(ok2) document.getElementById("ok2").textContent="✓ "+f2.name+" cargado ("+f2.size+" bytes)"; }
+  document.getElementById("go").disabled = !(ok1 && ok2);
+}
+async function verificar(){
+  const f1=document.getElementById("f1").files[0];
+  const f2=document.getElementById("f2").files[0];
+  const res=document.getElementById("res");
+  res.style.display="block"; res.innerHTML="Verificando...";
+  try{
+    const data=new Uint8Array(await f1.arrayBuffer());
+    const hash=await sha256(data);
+    const okHash=(hash===ESPERADO);
+    const sigB64=(await f2.text()).trim();
+    const sig=Uint8Array.from(atob(sigB64),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey("raw",hexToBytes(PUB_HEX),{name:"Ed25519"},false,["verify"]);
+    const okSig=await crypto.subtle.verify({name:"Ed25519"},key,sig,data);
+    if(okHash&&okSig){res.className="ok";res.innerHTML="<b>VERIFICADO ✅</b><br>Es el original, no cambió ni un byte.<br>Huella: <span class='mono'>"+hash+"</span><br>Sello: válido.";}
+    else{res.className="bad";res.innerHTML="<b>NO VERIFICADO ❌</b><br>No es el original o fue modificado.<br>Huella coincide: "+okHash+"<br>Sello válido: "+okSig;}
+  }catch(e){res.className="bad";res.innerHTML="Error: "+e.message;}
+}
+</script>
+</body>
+</html>
