@@ -8,6 +8,7 @@ permissions:
   copilot-requests: write
 engine:
   id: copilot
+  model: sonnet
 safe-outputs:
   create-issue:
     max: 1
