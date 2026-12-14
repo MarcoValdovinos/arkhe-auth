@@ -58,3 +58,7 @@ webhook.log
 Kronos3Hash_IP_Deposit_v1.1.zip
 *.zip
 kronos3hash-protocol/
+
+# Evidencia real SI sube, pruebas NO
+!solfeggio.sha256.ots
+!docs/evidencia-solfeggio/*.ots
