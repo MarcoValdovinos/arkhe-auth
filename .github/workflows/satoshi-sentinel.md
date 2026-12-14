@@ -8,6 +8,7 @@ permissions:
   copilot-requests: write
 engine:
   id: copilot
+  model: gpt-4o
 safe-outputs:
   create-issue:
 ---
