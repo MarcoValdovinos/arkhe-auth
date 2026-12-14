@@ -57,3 +57,4 @@ webhook.log
 .github/aw/logs/**
 Kronos3Hash_IP_Deposit_v1.1.zip
 *.zip
+kronos3hash-protocol/
