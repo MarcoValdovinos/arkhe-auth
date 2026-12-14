@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arkhe-auth"
+version = "2.0.0"
+description = "Forensic Human-AI Attribution Protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "ARKHE-ZERO"}]
+dependencies = ["cryptography>=41.0.0"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+
+[project.scripts]
+arkhe-auth = "launcher:main"
+
+[project.urls]
+Homepage = "https://github.com/MarcoValdovinos/arkhe-auth"
+
+[tool.setuptools]
+py-modules = ["launcher"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "arkhe_auth*"]

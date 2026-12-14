@@ -1,0 +1,4 @@
+- package-ecosystem: "【entity-github¦canonical_name=GitHub】-actions"
+  directory: "/"
+  schedule:
+    interval: "weekly"

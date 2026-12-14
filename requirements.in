@@ -1,0 +1,11 @@
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+pytest>=9.2.0
+httpx>=0.28.1
+mcp<2
+pyyaml
+dilithium-py>=1.5.1
+typer
+build
+pyinstaller
+starlette>=1.3.1

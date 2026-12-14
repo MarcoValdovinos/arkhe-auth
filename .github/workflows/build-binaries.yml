@@ -1,0 +1,52 @@
+name: Construir Binarios (Windows, Mac, Linux)
+permissions: {contents: read}
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'arkhe-global/vault/**'
+      - 'arkhe-global/**'
+  release:
+    types: [published]
+  workflow_dispatch:
+jobs:
+  build:
+    permissions: {contents: read, attestations: write, id-token: write}
+    name: Construir en ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: arkhe-auth-linux
+          - os: windows-latest
+            artifact_name: arkhe-auth-windows.exe
+          - os: macos-latest
+            artifact_name: arkhe-auth-macos
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Configurar Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Instalar dependencias
+        run: |
+          pip install . pyinstaller
+      - name: Compilar con PyInstaller (Linux/Mac)
+        if: matrix.os != 'windows-latest'
+        run: |
+          pyinstaller --onefile --collect-all dilithium_py --collect-all mcp --add-data "web:web" launcher.py
+          mv dist/launcher dist/${{ matrix.artifact_name }}
+      - name: Compilar con PyInstaller (Windows)
+        if: matrix.os == 'windows-latest'
+        run: |
+          pyinstaller --onefile --collect-all dilithium_py --collect-all mcp --add-data "web;web" launcher.py
+          move dist\launcher.exe dist\${{ matrix.artifact_name }}
+      - name: Attest provenance
+        uses: actions/attest-build-provenance@9d57eef8c06cd9d6b433effeeb7a6a77b3ff94ad
+        with:
+          subject-path: dist/${{ matrix.artifact_name }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist/${{ matrix.artifact_name }}

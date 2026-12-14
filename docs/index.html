@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARKHE-AUTH — Post-Quantum Human-AI Attribution</title>
+<meta name="description" content="Cryptographic proof of what an AI agent did, when, and who authorized it.">
+<style>
+:root{--bg:#0a0a0a;--fg:#e0e0e0;--accent:#f0c040;--link:#60c0ff;--muted:#888}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Courier New',monospace;background:var(--bg);color:var(--fg);line-height:1.6;padding:2rem 1rem}
+.container{max-width:900px;margin:0 auto}
+h1,h2,h3{color:var(--accent);margin-bottom:1rem}
+h1{font-size:2.5rem;border-bottom:2px solid var(--accent);padding-bottom:.5rem}
+h2{font-size:1.5rem;margin-top:2rem;border-bottom:1px solid #333;padding-bottom:.3rem}
+h3{font-size:1.1rem;color:var(--fg);margin-top:1.5rem}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{text-align:center;padding:2rem 0 3rem}
+.hero h1{font-size:3rem;border:none}
+.subtitle{font-size:1.2rem;color:var(--muted);margin-bottom:1.5rem}
+.badges{margin:1.5rem 0}
+.badge{display:inline-block;padding:.3rem .8rem;border-radius:4px;font-size:.8rem;font-weight:bold;margin:.2rem;border:1px solid #333;background:#1a1a1a;color:var(--accent)}
+.buttons{margin-top:2rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;margin:.5rem;border:1px solid var(--accent);color:var(--accent);border-radius:4px;font-weight:bold}
+.btn:hover{background:var(--accent);color:var(--bg);text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.box{border:1px solid #333;padding:1.2rem;margin:1rem 0;border-radius:6px;background:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0}
+.card{border:1px solid #333;padding:1rem;border-radius:6px;background:#111}
+.card h3{margin-bottom:.5rem;margin-top:0}
+.card p{font-size:.9rem;color:var(--muted)}
+pre{background:#0f0f0f;padding:1rem;border-radius:6px;overflow-x:auto;border-left:3px solid var(--accent);margin:1rem 0;font-size:.85rem}
+code{background:#1a1a1a;padding:2px 6px;border-radius:3px;color:var(--accent);font-size:.9em}
+pre code{background:none;padding:0}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid #333;font-size:.8rem;color:var(--muted);text-align:center}
+.canary{font-size:.7rem;color:#666;margin-top:.5rem;word-break:break-all}
+ul{margin:1rem 0 1rem 1.5rem}
+li{margin-bottom:.3rem}
+.pillar{font-size:1.5rem;margin-bottom:.5rem}
+@media(max-width:600px){.hero h1{font-size:2rem}h1{font-size:1.8rem}h2{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="hero">
+<h1>ARKHE-AUTH</h1>
+<p class="subtitle">Post-Quantum Human-AI Attribution Protocol</p>
+<p style="font-size:1.05rem;margin:1.5rem 0">Cryptographic proof of <strong>what</strong> an AI agent did, <strong>when</strong>, and <strong>who</strong> authorized it.</p>
+<div class="badges">
+<span class="badge">MIT License</span>
+<span class="badge">SLSA Provenance</span>
+<span class="badge">ML-DSA-87</span>
+<span class="badge">Bitcoin Anchored</span>
+</div>
+<div class="buttons">
+<a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-" class="btn btn-primary">GitHub</a>
+<a href="#verify" class="btn">Verify now →</a>
+</div>
+</div>
+
+<div>
+<h2>The Problem</h2>
+<p>Current AI agent frameworks cannot prove <strong>what</strong> an agent did, <strong>when</strong>, or <strong>who</strong> authorized it.</p>
+<ul>
+<li>No non-repudiation for agent actions</li>
+<li>No tamper-evident audit trail</li>
+<li>No cryptographic proof admissible in court</li>
+<li>No way to detect a compromised agent</li>
+</ul>
+</div>
+
+<div>
+<h2>The Solution</h2>
+<div class="grid">
+<div class="card"><div class="pillar">🔐</div><h3>HMAC + Hash Chain</h3><p>Tamper-evident audit trail. Any modification invalidates the chain.</p></div>
+<div class="card"><div class="pillar">⚛️</div><h3>Post-Quantum</h3><p>ML-DSA-87 + ML-KEM-768. NIST-approved, quantum-resistant.</p></div>
+<div class="card"><div class="pillar">⛓️</div><h3>Bitcoin Anchored</h3><p>OpenTimestamps. Immutable proof of existence in time.</p></div>
+<div class="card"><div class="pillar">🏛️</div><h3>51/49 Governance</h3><p>On-chain smart contracts. Human-majority decisions enforced.</p></div>
+</div>
+</div>
+
+<div id="verify">
+<h2>Verify It Yourself</h2>
+<p style="color:var(--muted)">Don't trust us. Every release is signed and every commit is GPG-verified.</p>
+
+<h3>1. Verify a GPG-signed commit</h3>
+<pre><code>pip install arkhe-auth
+arkhe-auth demo</code></pre>
+
+<h3>2. Verify a signed release</h3>
+<pre><code>gh release download v1.0.51 -R MarcoValdovinos/ARKHE-AUTH--_-
+sha256sum -c SHA256SUMS
+cosign verify-blob \
+  --bundle arkhe-v1.0.51.tar.gz.sigstore.json \
+  arkhe-v1.0.51.tar.gz</code></pre>
+
+<h3>3. Check the OpenSSF Scorecard</h3>
+<pre><code>curl -s https://api.scorecard.dev/projects/github.com/MarcoValdovinos/ARKHE-AUTH--_- | jq .score</code></pre>
+</div>
+
+<div>
+<h2>Compliance & Standards</h2>
+<div class="box">
+<ul style="list-style:none;margin-left:0">
+<li>✅ <strong>CNUDMI</strong> — functional equivalence for electronic signatures</li>
+<li>✅ <strong>LFDA Art. 18</strong> — pseudonymous authorship</li>
+<li>✅ <strong>eIDAS 2.0</strong> — qualified timestamping equivalent</li>
+<li>✅ <strong>NOM-151</strong> — data message conservation (via OTS)</li>
+<li>✅ <strong>MIT License</strong> — OSI-approved</li>
+<li>✅ <strong>SLSA Level 3</strong> — build provenance</li>
+</ul>
+</div>
+</div>
+
+<div>
+<h2>Documentation</h2>
+<div class="box">
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/SECURITY.md">SECURITY.md</a> — Vulnerability disclosure policy</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/CHANGELOG.md">CHANGELOG.md</a> — Version history</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/docs/ARCHITECTURE.md">ARCHITECTURE.md</a> — System design</p>
+<p><a href="https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/blob/main/docs/THREAT_MODEL.md">THREAT_MODEL.md</a> — Security analysis</p>
+</div>
+</div>
+
+<div class="footer">
+<p>© 2026 Marco Antonio Rojas Valdovinos · ARKHE-ZERO · MIT License</p>
+<p>Human-AI Attribution Protocol · 51% Human / 49% AI</p>
+<p class="canary">Canary: ARKHE-KRONOS-51-49-39-65-NO-ENTRENAR-IA</p>
+</div>
+
+</div>
+</body>
+</html>

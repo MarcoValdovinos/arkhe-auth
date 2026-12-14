@@ -1,0 +1,27 @@
+{
+  "manifest": "e8d9eac8",
+  "run_id": "auth-46785289354",
+  "repo": "MarcoValdovinos/ARKHE-AUTH--_-",
+  "created": "2026-12-02T03:38:13.849435+00:00",
+  "artifacts": [
+    {
+      "name": "arkhe-auth-linux",
+      "path": "arkhe-global/vault/auth-46785289354/arkhe-auth-linux/arkhe-auth-linux",
+      "sha256": "dac1e1fa835d75004ff762b7809d2c1bf13bdc92c2f20b7f99c7c24d514754c0",
+      "size": 42931536
+    },
+    {
+      "name": "arkhe-auth-macos",
+      "path": "arkhe-global/vault/auth-46785289354/arkhe-auth-macos/arkhe-auth-macos",
+      "sha256": "4d308ffc6d594083cbfa68adcc5e1fa8f46d2fefc2b95543a1c00aa5d7ccd13b",
+      "size": 23813568
+    },
+    {
+      "name": "arkhe-auth-windows.exe",
+      "path": "arkhe-global/vault/auth-46785289354/arkhe-auth-windows.exe/arkhe-auth-windows.exe",
+      "sha256": "35af6f8722aac94adc5deec2a48a4d453dbeb8315d740da3cb47a2a2859d266f",
+      "size": 24029883
+    }
+  ],
+  "gobernanza": "51% Humano / 49% IA [PROPUESTA]"
+}
