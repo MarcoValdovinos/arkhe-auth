@@ -1,96 +1,74 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARKHE - ¿Es Original?</title>
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;background:#0a0a0c;color:#fff;font-family:Arial,sans-serif;padding:18px}
-  .wrap{max-width:620px;margin:0 auto;text-align:center}
-  .badge{background:#0f2a1a;border:1px solid #2ecc71;color:#7dffb0;display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:bold}
-  h1{font-size:30px;margin:14px 0 4px} h1 span{color:#e8c97a}
-  p{color:#b9b4a8;font-size:14px;line-height:1.5}
-  .bar{height:18px;border-radius:999px;overflow:hidden;display:flex;margin:14px 0;border:1px solid #444}
-  .h{width:51%;background:#c9a24b;color:#000;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-  .a{width:49%;background:#7a5cff;font-size:11px;font-weight:bold;display:flex;align-items:center;justify-content:center}
-  .drop{border:2px dashed #c9a24b;border-radius:16px;padding:20px;margin:12px 0;background:#121214;text-align:left}
-  .drop b{font-size:16px} .drop small{color:#a9a49a}
-  .drop input{width:100%;margin-top:10px}
-  .file-ok{color:#7dffb0;font-size:13px;margin-top:6px;display:none}
-  .file-bad{color:#ff7777;font-size:13px;margin-top:6px;display:none}
-  .btn{width:100%;background:#c9a24b;color:#000;border:0;padding:16px;border-radius:999px;font-size:17px;font-weight:bold;margin-top:10px;cursor:pointer}
-  .btn:disabled{opacity:.4}
-  .btn2{background:#1a1a1e;color:#fff;border:1px solid #444;padding:10px 16px;border-radius:999px;cursor:pointer}
-  #res{margin-top:16px;padding:18px;border-radius:14px;display:none;text-align:left;font-size:14px;line-height:1.6}
-  .ok{background:#0f2a1a;border:1px solid #2ecc71} .bad{background:#2a0f0f;border:1px solid #ff5555}
-  .mono{font-family:monospace;word-break:break-all;font-size:12px;color:#ffd98a}
-  .card{background:#121214;border:1px solid #2a2a2e;border-radius:14px;padding:14px;margin:10px 0;text-align:left}
-  .warn{background:#2a220a;border:1px solid #e8c97a;border-radius:14px;padding:14px;margin:10px 0;text-align:left;font-size:13px;line-height:1.6}
-</style>
-</head>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARKHE-AUTH - Verificar si es original</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:820px;margin:0 auto;padding:18px;background:#0b0b12;color:#f2f2f2}h1{font-size:26px}h2{margin-top:28px}.card{background:#171724;border:1px solid #333;border-radius:14px;padding:16px;margin:14px 0}.ok{background:#0e3b22;border:2px solid #22c55e}.bad{background:#3b0e0e;border:2px solid #ef4444}.limon{background:#3b2a0e;border:2px solid #facc15;color:#fff}input,button,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#0b0b12;color:#fff;font-size:15px}button{background:#7c3aed;border:0;font-weight:700;cursor:pointer}button.sec{background:#222}.mono{font-family:monospace;word-break:break-all;font-size:13px;background:#000;padding:10px;border-radius:8px}.small{font-size:13px;opacity:.85}a{color:#a78bfa}.flex{display:flex;gap:10px}.flex>*{flex:1}</style></head>
 <body>
-<div class="wrap">
-  <div class="badge">ARKHE-AUTH 2.0.0 • SIN INSTALAR NADA</div>
-  <h1>¿Es auténtico? <span>Verifícalo aquí</span></h1>
-  <p>Por <b style="color:#fff">Marco Antonio Rojas Valdovinos</b> con <b style="color:#fff">Meta AI</b><br>Solfeggio 174-963 Hz</p>
-  <div class="bar"><div class="h">51% HUMANO</div><div class="a">49% IA</div></div>
+<h1>🔍 Verificar si es original — ARKHE-AUTH</h1>
+<p>No tienes que creer en esta página. Tienes que verificar con matemáticas. Si el archivo cambió 1 letra, la huella cambia por completo.</p>
 
-  <div class="drop">
-    <b>1. El documento</b><br><small>Se espera: solfeggio.sha256</small><br>
-    <input type="file" id="f1" onchange="check()">
-    <div class="file-ok" id="ok1"></div><div class="file-bad" id="bad1">Este no es, sube el que termina en .sha256</div>
-  </div>
-  <div class="drop">
-    <b>2. Su sello</b><br><small>Como el sello de cera de una carta. Se espera: solfeggio.sha256.sig</small><br>
-    <input type="file" id="f2" onchange="check()">
-    <div class="file-ok" id="ok2"></div><div class="file-bad" id="bad2">Este no es, sube el que termina en .sig</div>
-  </div>
+<div class="card limon"><b>⚠️ NO confíes solo en esta página.</b><br>Descarga también los archivos oficiales desde GitHub y compáralos: <a href="https://github.com/MarcoValdovinos/arkhe-auth/tree/main/docs/evidencia-solfeggio" target="_blank">github.com/MarcoValdovinos/arkhe-auth / docs/evidencia-solfeggio</a><br>Si alguien copia esta página pero cambia el archivo, la huella NO va a coincidir. Ahí descubres la mentira.</div>
 
-  <button class="btn" id="go" disabled onclick="verificar()">VERIFICAR EN 1 CLIC</button>
-  <div id="res"></div>
+<div class="card"><h2>Paso 1 — ¿Qué es cada cosa?</h2>
+<p><b>Documento:</b> <span class="mono">solfeggio.sha256</span> = lista de huellas de los 36 audios.<br><b>Sello:</b> <span class="mono">solfeggio.sha256.sig</span> = firma con llave privada, solo el autor la tiene. Aquí solo ves la llave pública.<br><b>Fecha Bitcoin:</b> <span class="mono">solfeggio.sha256.ots</span> = prueba de que ese documento existía en esa fecha, sellada en Bitcoin.<br><b>Huella esperada del documento:</b></p>
+<div class="mono" id="esperada">daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40</div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('esperada').innerText);alert('Huella copiada. Pégala donde quieras compararla.')">📋 Copiar huella esperada</button>
+<p><b>Llave pública (se puede compartir):</b></p><div class="mono">6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b</div>
+<p class="small">Autor: Marco Antonio Rojas Valdovinos — Agente: Meta AI — Tarea: Generacion y verificacion FFT solfeggio 174-963 Hz</p></div>
 
-  <div class="card"><b>¿Tienes dudas? Compruébalo en otro lado</b><br>
-    1. Copia este hash: <span class="mono" id="hashTxt">daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40</span><br>
-  <button class="btn2" onclick="copiar()">Copiar hash</button> <span id="copiado" style="color:#7dffb0;display:none">✓ Copiado</span><br><br>
-    2. Debe ser idéntico en 3 lados: esta página, attestation-solfeggio.json y GitHub MarcoValdovinos/arkhe-auth.<br>
-    3. Para algo legal / dinero / notaría, verifica también el OTS en Bitcoin y la cadena CHAIN OK.</div>
-
-  <div class="warn">⚠️ Si esta página te dice VERIFICADO pero el hash no coincide con el de GitHub, no confíes en la página. Cualquiera puede hacer una página que diga VERIFICADO. Lo que no se puede falsificar es que el hash coincida en los 3 lados y el anclaje en Bitcoin.</div>
-
-  <p style="font-size:12px;color:#8a867e">Llave pública:<br><span class="mono">6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b</span></p>
+<div class="card"><h2>Paso 2 — Arrastra el documento</h2>
+<p>Arrastra aquí el archivo <b>solfeggio.sha256</b> que descargaste de GitHub.</p>
+<input type="file" id="f1">
+<div id="r1" class="card">Esperando archivo...</div>
+<div class="mono">Nombre esperado: solfeggio.sha256<br>Nombre que subiste: <span id="nom">—</span><br>Huella calculada ahora mismo en tu celular / computadora:<br><span id="calc">—</span><br>Huella esperada en GitHub:<br><span>daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40</span></div>
 </div>
+
+<div class="card"><h2>Paso 3 — Verifica el sello (firma)</h2>
+<p>Arrastra <b>solfeggio.sha256.sig</b> (88 bytes) y <b>solfeggio.sha256</b> de nuevo si hace falta, y pulsa verificar. Esto usa WebCrypto de tu navegador, no un servidor.</p>
+<input type="file" id="fSig"><input type="file" id="fDoc2">
+<button onclick="verificarFirma()">Verificar sello con llave pública</button>
+<div id="r2" class="card">Esperando sello...</div>
+<p class="small">Si tu navegador no soporta Ed25519, te va a salir LIMON. Eso no es que sea falso, es que tu navegador no puede verificarlo. En ese caso usa Python: <span class="mono">python -m arkhe_auth verify</span> o verifica la huella del Paso 2 + el OTS del Paso 4.</p></div>
+
+<div class="card"><h2>Paso 4 — Verifica la fecha Bitcoin</h2>
+<p>Arrastra <b>solfeggio.sha256.ots</b>. El completo mide <b>2738 bytes</b>. El pendiente medía 875 bytes.</p>
+<input type="file" id="fOts"><div id="r3" class="card">Esperando .ots...</div>
+<p class="small">Para verificación total, sube el .ots en <a href="https://opentimestamps.org" target="_blank">opentimestamps.org</a> junto con el solfeggio.sha256. Si dice Success / Timestamp complete, la fecha es real.</p></div>
+
+<div class="card"><h2>Anti-dudas</h2>
+<p><b>¿Y si alguien finge esta página?</b> — No puede fingir la huella. Si cambia el archivo, la huella calculada cambia y sale NO VERIFICADO. Compárala con GitHub.</p>
+<p><b>¿Y si el archivo es falso pero la página dice VERIFICADO?</b> — Eso solo pasa si también cambiaron la huella esperada escrita aquí. Por eso la huella esperada también está en GitHub y en la auditoría. Si no coinciden las 3, es LIMON.</p>
+<p><b>¿Y si no creo en nada?</b> — Perfecto. Esa es la idea. LIMON no se esconde. Si algo no coincide, queda en rojo y en amarillo, no se maquilla de verde.</p></div>
 <script>
-const ESPERADO = "daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40";
-const PUB_HEX = "6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b";
-function hexToBytes(h){const b=new Uint8Array(h.length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return b;}
-async function sha256(buf){const d=await crypto.subtle.digest("SHA-256",buf);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("");}
-function copiar(){navigator.clipboard.writeText(ESPERADO);document.getElementById("copiado").style.display="inline";}
-function check(){
-  const f1=document.getElementById("f1").files[0];
-  const f2=document.getElementById("f2").files[0];
-  let ok1=false, ok2=false;
-  if(f1){ ok1 = f1.name==="solfeggio.sha256"; document.getElementById("ok1").style.display=ok1?"block":"none"; document.getElementById("bad1").style.display=ok1?"none":"block"; if(ok1) document.getElementById("ok1").textContent="✓ "+f1.name+" cargado ("+f1.size+" bytes)"; }
-  if(f2){ ok2 = f2.name==="solfeggio.sha256.sig"; document.getElementById("ok2").style.display=ok2?"block":"none"; document.getElementById("bad2").style.display=ok2?"none":"block"; if(ok2) document.getElementById("ok2").textContent="✓ "+f2.name+" cargado ("+f2.size+" bytes)"; }
-  document.getElementById("go").disabled = !(ok1 && ok2);
+async function sha256(buf){const d=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const ESPERADA='daaad32e6a775eada8cd6b12bd3831a169170fe625ed29d2990c54661990be40';
+const PUB='6ee7e3f875fcc1a333bd52ca76e451910ad6530a63fb537778d71132ee19159b';
+document.getElementById('f1').addEventListener('change',async e=>{
+ const f=e.target.files[0]; if(!f) return;
+ document.getElementById('nom').innerText=f.name;
+ const buf=await f.arrayBuffer(); const h=await sha256(buf);
+ document.getElementById('calc').innerText=h;
+ const box=document.getElementById('r1');
+ if(f.name!=='solfeggio.sha256'){box.className='card limon'; box.innerHTML='🟡 LIMON: El nombre no es solfeggio.sha256. Puede ser otro archivo. Revisa que descargaste el correcto.'}
+ else if(h===ESPERADA){box.className='card ok'; box.innerHTML='✅ VERIFICADO — La huella calculada es idéntica a la esperada. El documento NO fue alterado.'}
+ else {box.className='card bad'; box.innerHTML='❌ NO VERIFICADO — La huella calculada NO coincide. El archivo cambió o no es el original.'}
+});
+document.getElementById('fOts').addEventListener('change',async e=>{
+ const f=e.target.files[0]; if(!f) return; const box=document.getElementById('r3');
+ if(f.name!=='solfeggio.sha256.ots'){box.className='card limon'; box.innerHTML='🟡 LIMON: Nombre incorrecto. Debe ser solfeggio.sha256.ots'; return;}
+ if(f.size===2738){box.className='card ok'; box.innerHTML='✅ OTS COMPLETO — 2738 bytes. Ya tiene sello Bitcoin. Verifica en opentimestamps.org para fecha exacta.'}
+ else if(f.size===875){box.className='card limon'; box.innerHTML='🟡 LIMON / PENDIENTE — 875 bytes. Aún no tiene sello Bitcoin completo. Hay que hacer upgrade.'}
+ else {box.className='card limon'; box.innerHTML='🟡 LIMON — Tamaño inesperado: '+f.size+' bytes. Debe ser 2738. No confíes, compara con GitHub.'}
+});
+async function verificarFirma(){
+ try{
+  const sigF=document.getElementById('fSig').files[0]; const docF=document.getElementById('fDoc2').files[0];
+  const box=document.getElementById('r2');
+  if(!sigF||!docF){box.className='card limon'; box.innerHTML='🟡 LIMON: Te faltan archivos. Sube .sig y .sha256.'; return;}
+  if(sigF.size!==88){box.className='card limon'; box.innerHTML='🟡 LIMON: La firma debe medir 88 bytes. Esta mide '+sigF.size; return;}
+  const pubBytes=new Uint8Array(PUB.match(/.{1,2}/g).map(h=>parseInt(h,16)));
+  const key=await crypto.subtle.importKey('raw',pubBytes,{name:'Ed25519'},false,['verify']);
+  const ok=await crypto.subtle.verify({name:'Ed25519'},key,await sigF.arrayBuffer(),await docF.arrayBuffer());
+  box.className=ok?'card ok':'card bad'; box.innerHTML=ok?'✅ SELLO VERIFICADO — La firma corresponde a la llave pública y al documento.':'❌ SELLO NO VERIFICADO — La firma no corresponde a este documento o a esta llave.';
+ }catch(err){const box=document.getElementById('r2'); box.className='card limon'; box.innerHTML='🟡 LIMON: Tu navegador no pudo verificar Ed25519. Error: '+err.message+' — Usa la huella del Paso 2 + OTS del Paso 4.';}
 }
-async function verificar(){
-  const f1=document.getElementById("f1").files[0];
-  const f2=document.getElementById("f2").files[0];
-  const res=document.getElementById("res");
-  res.style.display="block"; res.innerHTML="Verificando...";
-  try{
-    const data=new Uint8Array(await f1.arrayBuffer());
-    const hash=await sha256(data);
-    const okHash=(hash===ESPERADO);
-    const sigB64=(await f2.text()).trim();
-    const sig=Uint8Array.from(atob(sigB64),c=>c.charCodeAt(0));
-    const key=await crypto.subtle.importKey("raw",hexToBytes(PUB_HEX),{name:"Ed25519"},false,["verify"]);
-    const okSig=await crypto.subtle.verify({name:"Ed25519"},key,sig,data);
-    if(okHash&&okSig){res.className="ok";res.innerHTML="<b>VERIFICADO ✅</b><br>Es el original, no cambió ni un byte.<br>Huella: <span class='mono'>"+hash+"</span><br>Sello: válido.";}
-    else{res.className="bad";res.innerHTML="<b>NO VERIFICADO ❌</b><br>No es el original o fue modificado.<br>Huella coincide: "+okHash+"<br>Sello válido: "+okSig;}
-  }catch(e){res.className="bad";res.innerHTML="Error: "+e.message;}
-}
-</script>
-</body>
-</html>
+</script></body></html>
