@@ -1,0 +1,16 @@
+{
+  "moneda": "ARKHE-0001",
+  "nombre": "Primer ARKHE acu\u00f1ado desde Termux",
+  "minero": "Marco Antonio Rojas Valdovinos - KRONOS 2026",
+  "bloque": 2,
+  "prev_hash": "000017faddfdb88d9c06d52cf6e603ce45e48f7eff6c79913ce032a99441b6f2",
+  "hash_bloque": "000003034353599cd0546dcde5b2ee98fd91b20ebaef2d43b3e1b49a5d002f72",
+  "nonce": 35396,
+  "dificultad": 5,
+  "datos": "ARKHE-MINERO-V2|Bloque 2 encadenado|51% Humano / 49% IA",
+  "tiempo_seg": 0.14241695404052734,
+  "gobernanza": "51% Humano / 49% IA",
+  "timestamp": 1797304155,
+  "cadena_verificada": "VERDADERO - bloque1 OK | bloque2 OK | encadenado: SI",
+  "hash_acunacion": "db10a8218560738bc9f37e569761a68c3e01966e149487626aa1ab3f90729801"
+}
