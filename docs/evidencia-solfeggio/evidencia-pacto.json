@@ -3,7 +3,7 @@
   "pacto_file": "PACTO-NO-QUEDAR-FUERA.md",
   "pacto_bytes": 5633,
   "pactoHash": "61e57a59300ab9de0f41edc68ae8b063d121d84416921f3573fd26573164858c",
-  "tx_firmarPacto": "[STRIPPED 66 bytes]",
+  "tx_firmarPacto": "0x4594aedeff9cc538f09a087c02d41becff840be6504fcf1ef3091ff6298fabbb",
   "tx_deploy": "[STRIPPED 66 bytes]",
   "tx_grantRole": "[STRIPPED 66 bytes]",
   "chain": "Base Sepolia 84532",
