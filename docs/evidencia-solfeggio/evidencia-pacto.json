@@ -1,0 +1,12 @@
+{
+  "contrato": "0x9B2CB3c8762A6a5AE14df6a50F617984892795d5",
+  "pacto_file": "PACTO-NO-QUEDAR-FUERA.md",
+  "pacto_bytes": 5633,
+  "pactoHash": "61e57a59300ab9de0f41edc68ae8b063d121d84416921f3573fd26573164858c",
+  "tx_firmarPacto": "[STRIPPED 66 bytes]",
+  "tx_deploy": "[STRIPPED 66 bytes]",
+  "tx_grantRole": "[STRIPPED 66 bytes]",
+  "chain": "Base Sepolia 84532",
+  "jurisdiccion": "Mexico",
+  "autor": "Marco Antonio Rojas Valdovinos"
+}
