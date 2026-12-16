@@ -155,3 +155,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-998418a-ACLARADO: solo STATE, no duplico parche
   F7-6-FIX: mcp_server/server.py docstrings PQC/ML-DSA-87 -> Ed25519, retorno ya era Ed25519, sin cambio logica
   F7-6-CERRADO: 410f9ec MCP docstrings Ed25519, COMPILE-OK, grep verificado
+  F7-6-BARRIDO: .py sin mislabel API/MCP/core, launcher ML-DSA-87 oqs real, test_offline_verify pendiente verificar import PQC real
