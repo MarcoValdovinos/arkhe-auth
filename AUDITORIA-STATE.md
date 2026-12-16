@@ -50,3 +50,9 @@ fase: 3-higiene repo INICIO
   PENDIENTE: decidir AUDITORIA-SATOSHI.txt, generar_certificado_html.py, satoshi-sentinel.md/.sha256, solfeggio.ots/.bak
   FASE3-CLASIFICAR: status solo abi_min_backup.json, resto tracked o ignorado por verificar
   FASE3-LIMON: satoshi-sentinel.sha256 0 bytes, no commitear vacio
+  FASE3-CERRADA-PARCIAL: 5 archivos ya tracked, unico untracked abi_min_backup.json NO commitear
+  F3-1 LIMON: satoshi-sentinel.sha256 tracked vacio 0 bytes
+  F3-2 SUPOSICION: satoshi-sentinel.md 1312/2420 = ML-DSA-44, conflicto con ML-DSA-65 1952/3309
+  F3-3: generar_certificado_html.py es stub, no genera HTML
+  F3-4 SUPOSICION: Genesis 57.83 BTC sin fuente
+  SQUASH 82ed0de..4ca8050 = 3 commits, sin APRUEBO no ejecutado
