@@ -21,3 +21,8 @@ hallazgos:
   A11: lock stale 5min pid reuse race en store.js
   A12: test_fuzz solo hashlib, no fuzz signer/verifier/guardian
   A13: dilithium-py 1.5.1 vs ML-DSA-87 usado en tests, verificar version real
+fase: 1-consistencia-cripto
+  A14: anchor.js codigo muerto sin caller, appendFile sin fsync/lock
+  A15: verifyInclusion null continue OK, A09 resuelto
+  A16: domain separation hashLeaf != plain OK, verificar prefijo 0x00/0x01
+  pytest: 11 passed
