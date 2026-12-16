@@ -147,3 +147,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-CORS-DECISION: configurable por env, sin inventar origenes PWA
   F5-CORS-FIX: api/main.py ARKHE_CORS_ORIGINS por coma, default ["*"], sin origenes inventados
   F5-CORS-FIX: api/main.py ARKHE_CORS_ORIGINS por coma, default ["*"], sin origenes inventados
+  F5-CORS-VERIFICADO: env a.test/b.test -> lista, default -> ["*"], guardian exige ARKHE_SECRET+ADMIN_TOKEN
