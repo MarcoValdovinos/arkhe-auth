@@ -120,3 +120,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F6-PENDIENTE: sellar.py existe abort, gas guard, hard-coded 0001
   F6-CORRECCION: sellar.py no existe en repo, F6 era script propuesto no commiteado, crear desde cero con existe+gas+sin hard-code si se decide
   F6-CORRECCION2: sellar.py SI existe en docs/evidencia-solfeggio/sellar.py, 049c0bb mensaje erroneo, leer completo para existe/gas/hard-code
+  F6-FIX: sellar.py argv moneda + abort existe + guard need+gas + check cuenta + ABI repo primero, sin tx sin APRUEBO
