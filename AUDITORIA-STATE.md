@@ -70,3 +70,5 @@ fase: 4-CI/CD INICIO
   FASE4-CIERRE-REAL: test_tampered_fails negativo SI en CI
   F4-4: test_offline_verify ML-DSA-87 vs evidencia ML-DSA-65, documentar mapeo
 fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
+  FASE5-0: docs/ARCHITECTURE.md YA existe, NO crear arquitectura.md duplicado
+  FASE5-PATHS: api/main+guardian, arkhe_auth/arkhe_invariants solo, kronos monorepo pnpm, evidencia-solfeggio bloques+PQC+pacto
