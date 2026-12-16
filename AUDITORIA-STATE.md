@@ -107,3 +107,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-7-FIX-PENDIENTE: public_bytes Raw antes de b64encode, sin APRUEBO no aplicar
   F5-CONFIRMADO: CORS * en api/main.py
   F7-7-FIX: api+mcp keys Ed25519 raw 32B, sin TypeError, sin etiqueta ML-DSA-87
+  F7-7-CERRADO: 5a03c00 api+mcp Ed25519 raw 32B
+  ABI-BACKUP-PENDIENTE: abi_min_backup.json sin trackear, revisar antes de pushear
