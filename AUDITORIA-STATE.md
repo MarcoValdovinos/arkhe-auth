@@ -81,3 +81,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-KEYS: privadas NO en git, solo .pub
   F5-PG: PostgreSQL no existe, ledger jsonl
   PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
+  FASE6-INICIO: cierre global auditoria + re-chequeo faucet solo-lectura, sin tx sin APRUEBO
+  FASE5-OK: dedup 5df2f42, STATE limpio
