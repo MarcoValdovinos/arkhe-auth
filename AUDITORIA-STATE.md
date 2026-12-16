@@ -62,3 +62,8 @@ fase: 4-CI/CD INICIO
   F3-CIERRE: ARKHE-0002-PQC firma 3309B ML-DSA-65, conflicto 2420 resuelto a favor evidencia
   FASE4-PARCIAL: lock.yml pinning SHA OK, permissions minimos OK salvo agent write
   FASE4-PENDIENTE: pinning no-lock workflows, test negativo PQC en CI
+  FASE4-CERRADA: pinning SHA OK salvo scorecard.yml tag sin SHA
+  F4-1: scorecard.yml checkout@v4, scorecard-action@v2.5.0, upload-sarif@v3 sin SHA
+  F4-2: setup-python SHA distinto publish vs test, attest SHA distinto release vs build-binaries
+  F4-3: python 3.12 test vs 3.11 fuzz
+  FASE4-PENDIENTE: confirmar test negativo firma PQC en test_signer/offline_verify
