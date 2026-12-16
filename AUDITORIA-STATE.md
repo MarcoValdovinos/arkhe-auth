@@ -44,3 +44,7 @@ fase: 2-hardening guardian CERRADA
   A23-BLIND: defensa OFF no loguea acciones, solo toggle
   A20: GENESIS literal no hash
   A24-LOW: honeypot substring evitable
+fase: 3-higiene repo INICIO
+  REGLA: squash 82ed0de..4ca8050 solo con APRUEBO, no ejecutado
+  REGLA: abi_min_backup.json NO commitear
+  PENDIENTE: decidir AUDITORIA-SATOSHI.txt, generar_certificado_html.py, satoshi-sentinel.md/.sha256, solfeggio.ots/.bak
