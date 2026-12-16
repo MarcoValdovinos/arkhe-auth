@@ -20,8 +20,8 @@ safe-outputs:
 
 ## AUDITORIA KRONOS: PASO
 - Entropia: OK
-- Publica PQC: 1312 bytes
-- Firma PQC: 2420 bytes
+- Publica PQC: 1312 bytes = ML-DSA-44
+- Firma PQC: 2420 bytes = ML-DSA-44
 - Verifica: True / False
 
 ## AUDITORIA SATOSHI: 5 HUECOS CONFIRMADOS
@@ -56,3 +56,7 @@ Eres un agente de seguridad defensivo. No atacar, no intentar recuperar llaves, 
 
 ## REGLA DURA
 No se da por bueno un run sin: agent success + tokenCount > 0 + artefacto de detection + sin report_incomplete.
+
+## NOTA AUDITORIA
+- Este archivo .md NO corre como workflow en GitHub. Solo .yml/.yaml corre.
+- Renombrar a .yml activaria agente que crea issues. NO renombrar sin APRUEBO literal.
