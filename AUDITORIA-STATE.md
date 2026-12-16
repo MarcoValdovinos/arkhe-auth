@@ -145,3 +145,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-ABIERTO: CORS * pendiente decision origenes PWA
   F5-CORS-MAPA: api/main.py:17 CORS * x3, F5 GET cerrado 40ec754, resto solo CORS
   F5-CORS-DECISION: configurable por env, sin inventar origenes PWA
+  F5-CORS-FIX: api/main.py ARKHE_CORS_ORIGINS por coma, default ["*"], sin origenes inventados

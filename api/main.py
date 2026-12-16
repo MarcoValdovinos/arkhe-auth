@@ -14,7 +14,9 @@ from core.signer.signer import sign_artifact, load_pk
 from core.verifier.verifier import verify_receipt
 
 app = FastAPI(title="Arkhe Auth API", version="0.1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+# CORS: configurable por env. Default ["*"] = dev. Produccion DEBE poner origenes reales en ARKHE_CORS_ORIGINS, separados por coma. NO inventar origenes PWA.
+_CORS_ORIGINS = [o.strip() for o in os.getenv("ARKHE_CORS_ORIGINS", "*").split(",") if o.strip()] or ["*"]
+app.add_middleware(CORSMiddleware, allow_origins=_CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 @app.get("/health")
 def health():
     return {"status": "ok"}
