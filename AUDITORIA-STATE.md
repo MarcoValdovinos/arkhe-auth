@@ -67,3 +67,6 @@ fase: 4-CI/CD INICIO
   F4-2: setup-python SHA distinto publish vs test, attest SHA distinto release vs build-binaries
   F4-3: python 3.12 test vs 3.11 fuzz
   FASE4-PENDIENTE: confirmar test negativo firma PQC en test_signer/offline_verify
+  FASE4-CIERRE-REAL: test_tampered_fails negativo SI en CI
+  F4-4: test_offline_verify ML-DSA-87 vs evidencia ML-DSA-65, documentar mapeo
+fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
