@@ -60,3 +60,5 @@ fase: 4-CI/CD INICIO
   F3-CIERRE: sha real satoshi-sentinel.md cf7fd431e972ac39739650a071d68c81eae41f0445a0f64d90fe6046b8b2b2ea, .sha256 vacio
   F3-CIERRE: certificado_oro_animado.html NO existe, QR hash es solfeggio daaad32e, no certificado
   F3-CIERRE: ARKHE-0002-PQC firma 3309B ML-DSA-65, conflicto 2420 resuelto a favor evidencia
+  FASE4-PARCIAL: lock.yml pinning SHA OK, permissions minimos OK salvo agent write
+  FASE4-PENDIENTE: pinning no-lock workflows, test negativo PQC en CI
