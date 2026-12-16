@@ -158,3 +158,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-6-BARRIDO: .py sin mislabel API/MCP/core, launcher ML-DSA-87 oqs real, test_offline_verify pendiente verificar import PQC real
   F7-6-TEST-REAL: test_offline_verify dilithium_py ML_DSA_87 real, no mislabel
   FASE7-CODIGO-CERRADO: F3+F4+F5+F7-6 cerrados, solo F6 tx pendiente faucet
+  F6-BALANCE-RECHECK-15DIC: 77360449693407 wei = 0.000077 ETH, sin cambio, falta 0.000924 ETH, LIMON falta faucet, sin tx
