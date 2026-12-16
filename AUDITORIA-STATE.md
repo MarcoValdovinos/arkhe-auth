@@ -1,0 +1,18 @@
+# AUDITORIA-STATE
+fase: 0-reconocimiento
+commit: 82a2bae
+cadena: 61e57a -> 000017 -> 00000303 -> 00000011 VERIFICADA
+ots: daaad32e attestations 980126 + 980131
+balance_deployer: 77360449693407 wei = 0.000077 ETH
+bloqueo: LIMON falta faucet para registrar ARKHE-0001
+sucio: M sellar.py + ?? abi_min_backup.json
+gates_APRUEBO_pendientes: squash, force-push, rm-versionados, rotacion-llaves, rewrite-historia
+hallazgos:
+  A01: save_sk NoEncryption en ~/.arkhe/keys
+  A02: load_sk fallback a llave por defecto
+  A03: anti-replay clear() a 10000 permite replay
+  A04: guardian redacta payload/contexto
+  A05: _get_sig hex/base64 ambiguo
+  A06: core ABF 24 lineas sin integracion
+  A07: kronos index.js solo re-exporta
+  A08: tests 5 archivos <800B cobertura insuficiente

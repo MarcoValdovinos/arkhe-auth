@@ -4,7 +4,7 @@ w = Web3(Web3.HTTPProvider('https://sepolia.base.org'))
 abi = json.load(open(os.path.expanduser('~/abi_local.json')))['abi']
 addr = '0x9B2CB3c8762A6a5AE14df6a50F617984892795d5'
 c = w.eth.contract(address=addr, abi=abi)
-d = json.load(open('ARKHE-0001-PQC.json'))
+d = json.load(open('docs/evidencia-solfeggio/ARKHE-0001-PQC.json'))
 h = d['hash_bloque']
 h = '0x' + h if not h.startswith('0x') else h
 f = d['firma_hex']
