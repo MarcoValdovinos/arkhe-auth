@@ -133,3 +133,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F4-CHECKOUT-ATTEST: unificado a checkout v4.2.2 + attest v2 verificado ls-remote
   F4-CERRADO: scorecard pin + setup-python v5/3.12 + checkout v4.2.2 + attest v2
   F3-ABIERTO: satoshi ML-DSA mapa pendiente
+  F4-CERRADO-COMPLETO: f1e470d comentario publish
+  F3-MAPA: satoshi 1312/2420=ML-DSA-44, evidencia=ML-DSA-65, API=ML-DSA-87, 3 niveles sin justificacion
