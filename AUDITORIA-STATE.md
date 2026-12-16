@@ -103,3 +103,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-6-REFINADO: ML-DSA-87 real en launcher.py oqs 4896B + tests dilithium_py, API/core Ed25519 mislabeled, 2 impl paralelas sin unificar
   F7-6-CERRADO-MAPEO: launcher --pq ML-DSA-87 real, API/MCP etiquetan Ed25519 como ML-DSA-87
   F7-7-PENDIENTE: verificar tipo retorno load_pk vs b64encode, posible TypeError en /v1/keys y MCP
+  F7-7-CONFIRMADO: load_pk devuelve objeto Ed25519, b64encode en api/main.py:23 y mcp_server/server.py:23 da TypeError, keys roto
+  F7-7-FIX-PENDIENTE: public_bytes Raw antes de b64encode, sin APRUEBO no aplicar
