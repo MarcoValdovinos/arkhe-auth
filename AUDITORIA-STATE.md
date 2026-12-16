@@ -115,3 +115,6 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-PENDIENTE-REAL: f4d25c8 solo STATE, api sin cambio, parche fallo por indent en linea 66 dentro de if WEB_DIR
   F5-CORRECCION: FastAPI gana primera ruta, no ultima, WEB_DIR existe->/app/, no existe->web/index.html, 3er / muerto borrado
   F5-FIX-REAL: api/main.py 2x GET / condicionales, 3er duplicado borrado
+  F5-CERRADO: 40ec754 2x GET / condicionales, 3er muerto borrado
+  F5-RESTO: CORS * pendiente decision origenes PWA, no restringido
+  F6-PENDIENTE: sellar.py existe abort, gas guard, hard-coded 0001
