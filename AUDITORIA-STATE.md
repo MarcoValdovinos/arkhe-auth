@@ -141,3 +141,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F3-RAIZ-CERRADO: satoshi 1312/2420 etiquetado ML-DSA-44, mapa 44/65/87, hueco3 verificar, workflows .md no corre
   F3-PENDIENTE: workflows satoshi etiquetar + cert stub marcar
   F3-CERRADO: raiz + workflows etiquetado ML-DSA-44, cert marcado STUB, workflows .md no corre sin APRUEBO
+  F3-CERRADO-COMPLETO: 7d3e6be workflows + cert stub
+  F5-ABIERTO: CORS * pendiente decision origenes PWA
