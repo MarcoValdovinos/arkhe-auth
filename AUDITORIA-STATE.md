@@ -101,3 +101,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-6-CRITICO: API etiqueta Ed25519 32B como ML-DSA-87 2592B, API no hace PQC, signer real Ed25519+GPG
   F7-3-LIMON: certificado_oro_animado.html sigue faltante
   F7-6-REFINADO: ML-DSA-87 real en launcher.py oqs 4896B + tests dilithium_py, API/core Ed25519 mislabeled, 2 impl paralelas sin unificar
+  F7-6-CERRADO-MAPEO: launcher --pq ML-DSA-87 real, API/MCP etiquetan Ed25519 como ML-DSA-87
+  F7-7-PENDIENTE: verificar tipo retorno load_pk vs b64encode, posible TypeError en /v1/keys y MCP
