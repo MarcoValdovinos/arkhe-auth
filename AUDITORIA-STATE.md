@@ -124,3 +124,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F6-CERRADO: 73378c4 sellar guards existe+gas+argv+cuenta
   F4-PENDIENTE: scorecard SHA pinning, setup-python SHA, python 3.11 vs 3.12
   F4-CONFIRMADO: scorecard tags v4/v2.5.0/v3 sin SHA, setup-python 2 SHA distintos, python 3.11 vs 3.12 split
+  F4-MAPA: scorecard unico con tags, checkout 2 SHA, attest 2 SHA, setup-python 2 SHA, python split 3.11/3.12, requires >=3.10
+  F4-REGLA: no inventar SHA scorecard, resolver con ls-remote
