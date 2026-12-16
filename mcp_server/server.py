@@ -1,4 +1,4 @@
-"""Servidor MCP — tools de verificacion PQC para agentes de IA."""
+"""Servidor MCP — tools de verificacion Ed25519 para agentes de IA."""
 import base64
 from cryptography.hazmat.primitives import serialization
 import json
@@ -17,7 +17,7 @@ mcp = FastMCP("arkhe-auth")
 
 @mcp.tool()
 def get_public_keys() -> dict:
-    """Devuelve la clave publica ML-DSA-87 actual en base64.
+    """Devuelve la clave publica Ed25519 actual en base64.
     Un agente puede usarla para verificar recibos offline."""
     try:
         pk = load_pk()

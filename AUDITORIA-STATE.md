@@ -153,3 +153,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-6-MAPA: launcher ML-DSA-87 oqs 4896B real, API/core Ed25519 solo, MCP docstring 20 mislabel ML-DSA-87 vs return Ed25519
   F7-6-DECISION: no unificar ahora, 2 caminos separados, solo corregir etiqueta MCP
   F5-998418a-ACLARADO: solo STATE, no duplico parche
+  F7-6-FIX: mcp_server/server.py docstrings PQC/ML-DSA-87 -> Ed25519, retorno ya era Ed25519, sin cambio logica
