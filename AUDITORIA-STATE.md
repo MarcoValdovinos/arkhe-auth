@@ -91,3 +91,8 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F6-FAUCET: QuickNode/thirdweb primero, CDP 0.0001 x10-11 claims, Alchemy 0.1 solo si mainnet califica
   F6-GATES-SIN-APRUEBO: squash, force push, rm versioned, rotacion llaves, rewrite historia, sellar.py tx
   FASE7-INICIO: fixes pendientes F3+F4 verificacion solo-lectura, sin editar sin APRUEBO
+  F7-1: satoshi-sentinel.sha256 vacio 0 bytes
+  F7-2: satoshi 1312/2420 = ML-DSA-44 en conflicto con API 87 y evidencia 65
+  F7-3: generar_certificado_html.py stub 810 bytes, no genera HTML
+  F7-4: scorecard.yml sin SHA, 3 actions por tag
+  F7-5: setup-python SHA dividido a26af69 vs 0b93645, Python 3.11 vs 3.12
