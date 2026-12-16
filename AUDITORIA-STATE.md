@@ -143,3 +143,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F3-CERRADO: raiz + workflows etiquetado ML-DSA-44, cert marcado STUB, workflows .md no corre sin APRUEBO
   F3-CERRADO-COMPLETO: 7d3e6be workflows + cert stub
   F5-ABIERTO: CORS * pendiente decision origenes PWA
+  F5-CORS-MAPA: api/main.py:17 CORS * x3, F5 GET cerrado 40ec754, resto solo CORS
+  F5-CORS-DECISION: configurable por env, sin inventar origenes PWA
