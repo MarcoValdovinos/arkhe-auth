@@ -148,3 +148,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-CORS-FIX: api/main.py ARKHE_CORS_ORIGINS por coma, default ["*"], sin origenes inventados
   F5-CORS-FIX: api/main.py ARKHE_CORS_ORIGINS por coma, default ["*"], sin origenes inventados
   F5-CORS-VERIFICADO: env a.test/b.test -> lista, default -> ["*"], guardian exige ARKHE_SECRET+ADMIN_TOKEN
+  F5-CERRADO: CORS env verificado a.test/b.test + default *, 50adb67 STATE
+  F7-6-ABIERTO-DECISION: 2 impl paralelas sin unificar, mapeo cerrado, falta decision
