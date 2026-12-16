@@ -72,3 +72,6 @@ fase: 4-CI/CD INICIO
 fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   FASE5-0: docs/ARCHITECTURE.md YA existe, NO crear arquitectura.md duplicado
   FASE5-PATHS: api/main+guardian, arkhe_auth/arkhe_invariants solo, kronos monorepo pnpm, evidencia-solfeggio bloques+PQC+pacto
+  FASE5-1: ARCHITECTURE.md desactualizado, dice /v1/audit + PostgreSQL que no existen, real keys/sign/verify + guardian + ledger jsonl
+  FASE5-2: mapeo PQC API ML-DSA-87 vs evidencia ML-DSA-65 vs satoshi 44 sin documentar
+  FASE5-ALERTA: verificar arkhe-key*.pem tracked, no imprimir llaves
