@@ -135,3 +135,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F3-ABIERTO: satoshi ML-DSA mapa pendiente
   F4-CERRADO-COMPLETO: f1e470d comentario publish
   F3-MAPA: satoshi 1312/2420=ML-DSA-44, evidencia=ML-DSA-65, API=ML-DSA-87, 3 niveles sin justificacion
+  F3-DUPLICADO: 2 satoshi-sentinel.md raiz 480B vs workflows 2310B, cierre solo en STATE no en archivo
+  F3-EVIDENCIA: JSON ML-DSA-65 campo real pendiente ver, cert 810B pendiente ver
