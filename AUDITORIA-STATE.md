@@ -37,3 +37,10 @@ fase: 2-hardening guardian
   A03-REFINADO: clear() solo fallback memoria, Redis setex 60s OK
   A20: GENESIS_HASH hardcodeado GENESIS_HASH_00000000, no hash real
   GOOD: compare_digest admin+token, XFF solo si TRUSTED_PROXY, fail-closed env
+fase: 2-hardening guardian CERRADA
+  GOOD: flock+fsync+replace atomico, HMAC+compare_digest, redaccion token/payload, ventana 60s
+  A03-RACE: check-then-mark no atomico, usar Redis SET NX EX 60
+  A03-CLEAR: fallback memoria clear() >10000 re-permite replay
+  A23-BLIND: defensa OFF no loguea acciones, solo toggle
+  A20: GENESIS literal no hash
+  A24-LOW: honeypot substring evitable
