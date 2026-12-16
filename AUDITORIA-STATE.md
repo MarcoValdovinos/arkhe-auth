@@ -130,3 +130,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F4-SETUP-PYTHON: publish sha a v5, build/fuzz python 3.11->3.12 pendiente verificar
   F4-SETUP-CERRADO: f02e3aa setup-python v5 + python 3.12 en 4 workflows
   F4-PENDIENTE: checkout split + attest split, verificar v4.2.2/v2 con ls-remote
+  F4-CHECKOUT-ATTEST: unificado a checkout v4.2.2 + attest v2 verificado ls-remote
