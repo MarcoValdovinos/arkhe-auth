@@ -83,3 +83,7 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
   FASE6-INICIO: cierre global auditoria + re-chequeo faucet solo-lectura, sin tx sin APRUEBO
   FASE5-OK: dedup 5df2f42, STATE limpio
+  F6-1: sellar.py sin abort si existe True, revert gastando gas
+  F6-2: guard bal<need sin gas, falta need+gas*gasPrice
+  F6-3: sellar.py hardcode 0001, parametrizar para 0002
+  F6-4: abi desde ~/abi_local.json, abi_min_backup.json es backup local
