@@ -28,3 +28,6 @@ fase: 1-consistencia-cripto
   pytest: 11 passed
   A17: JS tests 0/2 fail ERR_MODULE_NOT_FOUND @kronos/sha256-verifier workspace sin link
   A18: anchor confirmado muerto, sin caller, sin fsync/lock
+fase: 1-cerrada domain-separation 0x00/0x01 OK
+  A19: CI sin JS, test.yml solo pytest, pnpm install nunca corrido, node_modules ausente
+fase: 2-hardening signer/guardian/verifier
