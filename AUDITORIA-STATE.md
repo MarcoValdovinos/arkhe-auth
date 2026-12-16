@@ -16,3 +16,8 @@ hallazgos:
   A06: core ABF 24 lineas sin integracion
   A07: kronos index.js solo re-exporta
   A08: tests 5 archivos <800B cobertura insuficiente
+  A09: merkle proof null en impar, verificar manejo null en verifier
+  A10: store readJsonl omite corruptas ultimas 2 lineas, recoverTail trunca sin backup
+  A11: lock stale 5min pid reuse race en store.js
+  A12: test_fuzz solo hashlib, no fuzz signer/verifier/guardian
+  A13: dilithium-py 1.5.1 vs ML-DSA-87 usado en tests, verificar version real
