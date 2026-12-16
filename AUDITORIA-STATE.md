@@ -31,3 +31,4 @@ fase: 1-consistencia-cripto
 fase: 1-cerrada domain-separation 0x00/0x01 OK
   A19: CI sin JS, test.yml solo pytest, pnpm install nunca corrido, node_modules ausente
 fase: 2-hardening signer/guardian/verifier
+  A19-CORREGIDO: CI SI cubre JS via kronos-ci.yml pnpm install + pnpm test, fallo solo local sin pnpm install
