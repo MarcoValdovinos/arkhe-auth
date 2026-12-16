@@ -62,3 +62,6 @@ kronos3hash-protocol/
 # Evidencia real SI sube, pruebas NO
 !solfeggio.sha256.ots
 !docs/evidencia-solfeggio/*.ots
+
+*.bak
+*.ots.bak
