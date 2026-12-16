@@ -98,3 +98,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-5: setup-python SHA dividido a26af69 vs 0b93645, Python 3.11 vs 3.12
   F7-1-RESUELTO: satoshi-sentinel.sha256 llenado con cf7fd431... verificado por sha256sum -c
   F7-3-LIMON: certificado_oro_animado.html no existe en repo ni downloads, no inventar
+  F7-6-CRITICO: API etiqueta Ed25519 32B como ML-DSA-87 2592B, API no hace PQC, signer real Ed25519+GPG
+  F7-3-LIMON: certificado_oro_animado.html sigue faltante
