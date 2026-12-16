@@ -138,3 +138,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F3-DUPLICADO: 2 satoshi-sentinel.md raiz 480B vs workflows 2310B, cierre solo en STATE no en archivo
   F3-EVIDENCIA: JSON ML-DSA-65 campo real pendiente ver, cert 810B pendiente ver
   F3-DUPLICADO-MAPA: workflows .md no corre como workflow, raiz sin tarea agente, cert stub hash hardcodeado, JSON usa firma_hex/pubkey_hex
+  F3-RAIZ-CERRADO: satoshi 1312/2420 etiquetado ML-DSA-44, mapa 44/65/87, hueco3 verificar, workflows .md no corre
+  F3-PENDIENTE: workflows satoshi etiquetar + cert stub marcar
