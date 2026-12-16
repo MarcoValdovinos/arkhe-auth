@@ -112,3 +112,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-CONFIRMADO: 3x GET / en api/main.py 66,76,82, 2x root 77,83, gana ultima, resto muerto
   ABI-BACKUP-SEGURO: 491B solo ABI registrar+existe, 0 secretos, sin trackear
   F5-FIX: api/main.py 1x GET / FileResponse web/index.html, guardian SI montado, import duplicado limpio
+  F5-PENDIENTE-REAL: f4d25c8 solo STATE, api sin cambio, parche fallo por indent en linea 66 dentro de if WEB_DIR
