@@ -90,3 +90,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F6-CIERRE: balance 0.000077 ETH verificado, existe False 0001+0002, falta 0.000924 ETH para need+gas
   F6-FAUCET: QuickNode/thirdweb primero, CDP 0.0001 x10-11 claims, Alchemy 0.1 solo si mainnet califica
   F6-GATES-SIN-APRUEBO: squash, force push, rm versioned, rotacion llaves, rewrite historia, sellar.py tx
+  FASE7-INICIO: fixes pendientes F3+F4 verificacion solo-lectura, sin editar sin APRUEBO
