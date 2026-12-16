@@ -118,3 +118,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-CERRADO: 40ec754 2x GET / condicionales, 3er muerto borrado
   F5-RESTO: CORS * pendiente decision origenes PWA, no restringido
   F6-PENDIENTE: sellar.py existe abort, gas guard, hard-coded 0001
+  F6-CORRECCION: sellar.py no existe en repo, F6 era script propuesto no commiteado, crear desde cero con existe+gas+sin hard-code si se decide
