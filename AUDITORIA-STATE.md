@@ -75,3 +75,15 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   FASE5-1: ARCHITECTURE.md desactualizado, dice /v1/audit + PostgreSQL que no existen, real keys/sign/verify + guardian + ledger jsonl
   FASE5-2: mapeo PQC API ML-DSA-87 vs evidencia ML-DSA-65 vs satoshi 44 sin documentar
   FASE5-ALERTA: verificar arkhe-key*.pem tracked, no imprimir llaves
+  FASE5-CERRADA: ARCHITECTURE.md corregida con realidad auditada, arquitectura.md NO creado para no duplicar
+  F5-3: CORS * en api/main.py
+  F5-4: GET / x3 duplicado en main.py
+  F5-KEYS: privadas NO en git, solo .pub
+  F5-PG: PostgreSQL no existe, ledger jsonl
+  PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
+  FASE5-CERRADA: ARCHITECTURE.md corregida con realidad auditada, arquitectura.md NO creado para no duplicar
+  F5-3: CORS * en api/main.py
+  F5-4: GET / x3 duplicado en main.py
+  F5-KEYS: privadas NO en git, solo .pub
+  F5-PG: PostgreSQL no existe, ledger jsonl
+  PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
