@@ -150,3 +150,6 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-CORS-VERIFICADO: env a.test/b.test -> lista, default -> ["*"], guardian exige ARKHE_SECRET+ADMIN_TOKEN
   F5-CERRADO: CORS env verificado a.test/b.test + default *, 50adb67 STATE
   F7-6-ABIERTO-DECISION: 2 impl paralelas sin unificar, mapeo cerrado, falta decision
+  F7-6-MAPA: launcher ML-DSA-87 oqs 4896B real, API/core Ed25519 solo, MCP docstring 20 mislabel ML-DSA-87 vs return Ed25519
+  F7-6-DECISION: no unificar ahora, 2 caminos separados, solo corregir etiqueta MCP
+  F5-998418a-ACLARADO: solo STATE, no duplico parche
