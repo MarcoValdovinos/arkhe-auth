@@ -77,8 +77,3 @@ from fastapi.responses import FileResponse
 async def root():
     return FileResponse("web/index.html")
 
-from fastapi.responses import FileResponse
-
-@app.get("/")
-async def root():
-    return FileResponse("web/index.html")

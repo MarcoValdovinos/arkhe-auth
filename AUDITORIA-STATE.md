@@ -113,3 +113,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   ABI-BACKUP-SEGURO: 491B solo ABI registrar+existe, 0 secretos, sin trackear
   F5-FIX: api/main.py 1x GET / FileResponse web/index.html, guardian SI montado, import duplicado limpio
   F5-PENDIENTE-REAL: f4d25c8 solo STATE, api sin cambio, parche fallo por indent en linea 66 dentro de if WEB_DIR
+  F5-CORRECCION: FastAPI gana primera ruta, no ultima, WEB_DIR existe->/app/, no existe->web/index.html, 3er / muerto borrado
+  F5-FIX-REAL: api/main.py 2x GET / condicionales, 3er duplicado borrado
