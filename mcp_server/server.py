@@ -1,5 +1,6 @@
 """Servidor MCP — tools de verificacion PQC para agentes de IA."""
 import base64
+from cryptography.hazmat.primitives import serialization
 import json
 from pathlib import Path
 
@@ -20,7 +21,8 @@ def get_public_keys() -> dict:
     Un agente puede usarla para verificar recibos offline."""
     try:
         pk = load_pk()
-        return {"ML-DSA-87": base64.b64encode(pk).decode()}
+        raw = pk.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+        return {"Ed25519": base64.b64encode(raw).decode()}
     except FileNotFoundError:
         return {"error": "clave publica no encontrada en ~/.arkhe/keys/root.pk"}
 

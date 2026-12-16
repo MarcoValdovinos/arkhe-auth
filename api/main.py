@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 import base64
+from cryptography.hazmat.primitives import serialization
 import json
 import os
 import sys
@@ -20,7 +21,9 @@ def health():
 
 @app.get("/v1/keys")
 def keys():
-    return {"ML-DSA-87": base64.b64encode(load_pk()).decode()}
+    pk = load_pk()
+    raw = pk.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    return {"Ed25519": base64.b64encode(raw).decode()}
 
 @app.post("/v1/sign")
 async def sign(

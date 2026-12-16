@@ -105,3 +105,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-7-PENDIENTE: verificar tipo retorno load_pk vs b64encode, posible TypeError en /v1/keys y MCP
   F7-7-CONFIRMADO: load_pk devuelve objeto Ed25519, b64encode en api/main.py:23 y mcp_server/server.py:23 da TypeError, keys roto
   F7-7-FIX-PENDIENTE: public_bytes Raw antes de b64encode, sin APRUEBO no aplicar
+  F5-CONFIRMADO: CORS * en api/main.py
+  F7-7-FIX: api+mcp keys Ed25519 raw 32B, sin TypeError, sin etiqueta ML-DSA-87
