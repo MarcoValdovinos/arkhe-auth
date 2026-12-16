@@ -48,3 +48,5 @@ fase: 3-higiene repo INICIO
   REGLA: squash 82ed0de..4ca8050 solo con APRUEBO, no ejecutado
   REGLA: abi_min_backup.json NO commitear
   PENDIENTE: decidir AUDITORIA-SATOSHI.txt, generar_certificado_html.py, satoshi-sentinel.md/.sha256, solfeggio.ots/.bak
+  FASE3-CLASIFICAR: status solo abi_min_backup.json, resto tracked o ignorado por verificar
+  FASE3-LIMON: satoshi-sentinel.sha256 0 bytes, no commitear vacio
