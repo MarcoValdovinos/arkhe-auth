@@ -56,3 +56,7 @@ fase: 3-higiene repo INICIO
   F3-3: generar_certificado_html.py es stub, no genera HTML
   F3-4 SUPOSICION: Genesis 57.83 BTC sin fuente
   SQUASH 82ed0de..4ca8050 = 3 commits, sin APRUEBO no ejecutado
+fase: 4-CI/CD INICIO
+  F3-CIERRE: sha real satoshi-sentinel.md cf7fd431e972ac39739650a071d68c81eae41f0445a0f64d90fe6046b8b2b2ea, .sha256 vacio
+  F3-CIERRE: certificado_oro_animado.html NO existe, QR hash es solfeggio daaad32e, no certificado
+  F3-CIERRE: ARKHE-0002-PQC firma 3309B ML-DSA-65, conflicto 2420 resuelto a favor evidencia
