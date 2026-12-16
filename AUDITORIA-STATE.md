@@ -87,3 +87,6 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F6-2: guard bal<need sin gas, falta need+gas*gasPrice
   F6-3: sellar.py hardcode 0001, parametrizar para 0002
   F6-4: abi desde ~/abi_local.json, abi_min_backup.json es backup local
+  F6-CIERRE: balance 0.000077 ETH verificado, existe False 0001+0002, falta 0.000924 ETH para need+gas
+  F6-FAUCET: QuickNode/thirdweb primero, CDP 0.0001 x10-11 claims, Alchemy 0.1 solo si mainnet califica
+  F6-GATES-SIN-APRUEBO: squash, force push, rm versioned, rotacion llaves, rewrite historia, sellar.py tx
