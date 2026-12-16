@@ -34,3 +34,6 @@ fase: 2-hardening signer/guardian/verifier
   A19-CORREGIDO: CI SI cubre JS via kronos-ci.yml pnpm install + pnpm test, fallo solo local sin pnpm install
 fase: 2-hardening guardian
   A03-CONFIRMADO: api/guardian.py:52-53 clear() anti-replay
+  A03-REFINADO: clear() solo fallback memoria, Redis setex 60s OK
+  A20: GENESIS_HASH hardcodeado GENESIS_HASH_00000000, no hash real
+  GOOD: compare_digest admin+token, XFF solo si TRUSTED_PROXY, fail-closed env
