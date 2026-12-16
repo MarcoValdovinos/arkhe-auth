@@ -140,3 +140,4 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F3-DUPLICADO-MAPA: workflows .md no corre como workflow, raiz sin tarea agente, cert stub hash hardcodeado, JSON usa firma_hex/pubkey_hex
   F3-RAIZ-CERRADO: satoshi 1312/2420 etiquetado ML-DSA-44, mapa 44/65/87, hueco3 verificar, workflows .md no corre
   F3-PENDIENTE: workflows satoshi etiquetar + cert stub marcar
+  F3-CERRADO: raiz + workflows etiquetado ML-DSA-44, cert marcado STUB, workflows .md no corre sin APRUEBO
