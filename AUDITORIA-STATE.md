@@ -109,3 +109,5 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F7-7-FIX: api+mcp keys Ed25519 raw 32B, sin TypeError, sin etiqueta ML-DSA-87
   F7-7-CERRADO: 5a03c00 api+mcp Ed25519 raw 32B
   ABI-BACKUP-PENDIENTE: abi_min_backup.json sin trackear, revisar antes de pushear
+  F5-CONFIRMADO: 3x GET / en api/main.py 66,76,82, 2x root 77,83, gana ultima, resto muerto
+  ABI-BACKUP-SEGURO: 491B solo ABI registrar+existe, 0 secretos, sin trackear
