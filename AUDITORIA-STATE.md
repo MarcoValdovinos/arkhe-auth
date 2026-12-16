@@ -81,9 +81,3 @@ fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   F5-KEYS: privadas NO en git, solo .pub
   F5-PG: PostgreSQL no existe, ledger jsonl
   PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
-  FASE5-CERRADA: ARCHITECTURE.md corregida con realidad auditada, arquitectura.md NO creado para no duplicar
-  F5-3: CORS * en api/main.py
-  F5-4: GET / x3 duplicado en main.py
-  F5-KEYS: privadas NO en git, solo .pub
-  F5-PG: PostgreSQL no existe, ledger jsonl
-  PROPUESTO: arkhe-receipt-v1 + kronos-receipt-v1, no implementado
