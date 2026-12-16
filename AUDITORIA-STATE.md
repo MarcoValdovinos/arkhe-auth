@@ -26,3 +26,5 @@ fase: 1-consistencia-cripto
   A15: verifyInclusion null continue OK, A09 resuelto
   A16: domain separation hashLeaf != plain OK, verificar prefijo 0x00/0x01
   pytest: 11 passed
+  A17: JS tests 0/2 fail ERR_MODULE_NOT_FOUND @kronos/sha256-verifier workspace sin link
+  A18: anchor confirmado muerto, sin caller, sin fsync/lock
