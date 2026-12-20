@@ -45,12 +45,14 @@ def _get_data(data):
     if isinstance(data, (bytes, bytearray)):
         return bytes(data)
     if isinstance(data, dict):
-        return json.dumps(data, sort_keys=True).encode()
+        return json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     if isinstance(data, str):
         p = pathlib.Path(data)
         if p.exists() and p.is_file():
             return p.read_bytes()
         return data.encode()
+    if data is None:
+        raise ValueError("payload is None; verify_receipt requires payload+receipt")
     return pathlib.Path(data).read_bytes()
 def _get_pub(public_key):
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
@@ -70,6 +72,13 @@ def _get_pub(public_key):
         return Ed25519PublicKey.from_public_bytes(b)
     return serialization.load_pem_public_key(b)
 def _get_sig(signature):
+    if isinstance(signature, dict):
+        for k in ("signature", "sig", "sign"):
+            if signature.get(k):
+                signature = signature[k]
+                break
+        else:
+            raise TypeError("signature dict missing signature/sig/sign")
     if isinstance(signature, (bytes, bytearray)):
         return bytes(signature)
     if isinstance(signature, str):
@@ -82,7 +91,7 @@ def _get_sig(signature):
             return base64.b64decode(s)
         except Exception:
             return s.encode()
-    return bytes(signature)
+    raise TypeError(f"unsupported signature type: {type(signature).__name__}")
 class _Result(dict):
     def __bool__(self):
         return bool(self.get("valid"))

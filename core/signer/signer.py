@@ -298,7 +298,7 @@ def sign_artifact(first, second=None, *args, **kwargs):
     elif isinstance(payload, str):
         msg = payload.encode()
     elif isinstance(payload, dict):
-        msg = _js.dumps(payload, sort_keys=True).encode()
+        msg = _js.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     else:
         msg = bytes(payload) if payload is not None else b""
     sig = priv_obj.sign(msg)
