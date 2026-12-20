@@ -65,3 +65,5 @@ kronos3hash-protocol/
 
 *.bak
 *.ots.bak
+abi_min_backup.json
+*.bak
