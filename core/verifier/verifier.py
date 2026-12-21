@@ -33,29 +33,6 @@ def verify_sha256(path, expected):
             h.update(chunk)
     return h.hexdigest() == expected
 def verify_gpg(sig, data):
-    def verify_ed25519_b64(sig_path, data_path, pubkey_pem_path="arkhe-key.pub"):
-    """Verify an Ed25519 signature stored as base64 text.
-
-    Verifies that base64-decoded 64-byte signature matches data
-    using PEM-encoded Ed25519 public key. Fail-closed (returns False on any error).
-    """
-    import base64 as _b64
-    from pathlib import Path as _Path
-    from cryptography.hazmat.primitives.serialization import load_pem_public_key as _lpk
-    from cryptography.exceptions import InvalidSignature as _IS
-    try:
-        sig = _b64.b64decode(_Path(sig_path).read_text().strip(), validate=True)
-        if len(sig) != 64:
-            return False
-        data = _Path(data_path).read_bytes()
-        pub = _lpk(_Path(pubkey_pem_path).read_bytes())
-        pub.verify(sig, data)
-        return True
-    except (_IS, FileNotFoundError, ValueError, TypeError):
-        return False
-    except Exception:
-        return False	
-
     r = subprocess.run(["gpg", "--verify", sig, data], capture_output=True, text=True)
     return r.returncode == 0
 def verify_traceability(trace_path="arkhe-global/vault/traceability.json"):
@@ -166,3 +143,16 @@ def verify_receipt(*args, **kwargs):
     except Exception as e:
         return _Result({"valid": False, "errors": [str(e)]})
 verify_artifact = verify_receipt
+
+def verify_ed25519_b64(sig_b64: str, data: bytes | str, pub_b64: str) -> bool: # [REAL]
+    try: # [REAL] - fail-closed
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey # [REAL] - cryptography
+        import base64 # [REAL]
+        if isinstance(data, str): # [REAL]
+            data = data.encode() # [REAL]
+        pub = Ed25519PublicKey.from_public_bytes(base64.b64decode(pub_b64)) # [REAL] - 32 bytes
+        sig = base64.b64decode(sig_b64) # [REAL] - 64 bytes
+        pub.verify(sig, data) # [REAL] - verificación por cryptography
+        return True # [REAL]
+    except Exception: # [REAL]
+        return False # [REAL] - nunca True en except
