@@ -14,8 +14,8 @@ def sella(accion, quien, porcentaje):
         "tiempo": int(time.time())
     }
     canon = json.dumps(registro, sort_keys=True).encode()
-    registro["hmac"] = hmac.new(CLAVE, canon, hashlib.sha256).hexdigest()
-    registro["hash"] = hashlib.sha256(canon + registro["hmac"].encode()).hexdigest()
+    registro["integrity_hmac_NO_ES_FIRMA"] = hmac.new(CLAVE, canon, hashlib.sha256).hexdigest()
+    registro["hash"] = hashlib.sha256(canon + registro["integrity_hmac_NO_ES_FIRMA"].encode()).hexdigest()
     prev = registro["hash"]
     cadena.append(registro)
     return registro
@@ -32,4 +32,4 @@ copia = dict(cadena[1])
 copia["accion"] = "IA cambia monto a 100k"
 canon = json.dumps({k: copia[k] for k in ["prev","accion","quien","porcentaje","tiempo"]}, sort_keys=True).encode()
 nuevo_hmac = hmac.new(CLAVE, canon, hashlib.sha256).hexdigest()
-print("TAMPER DETECTADO" if nuevo_hmac != cadena[1]["hmac"] else "OK")
+print("TAMPER DETECTADO" if nuevo_hmac != cadena[1]["integrity_hmac_NO_ES_FIRMA"] else "OK")
