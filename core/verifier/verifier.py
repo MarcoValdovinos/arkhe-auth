@@ -208,10 +208,8 @@ def verify_ed25519_b64(sig_b64, data, pub_b64) -> bool:
             except Exception:
                 pass
         if len(sig_raw) != 64:
-            print(f"DEBUG sig len={len(sig_raw)} msg len={len(msg)}")
             return False
         pub.verify(sig_raw, msg)
         return True
     except Exception as e:
-        print(f"DEBUG verify falló: {e}")
         return False
