@@ -144,15 +144,74 @@ def verify_receipt(*args, **kwargs):
         return _Result({"valid": False, "errors": [str(e)]})
 verify_artifact = verify_receipt
 
-def verify_ed25519_b64(sig_b64: str, data: bytes | str, pub_b64: str) -> bool: # [REAL]
-    try: # [REAL] - fail-closed
-        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey # [REAL] - cryptography
-        import base64 # [REAL]
-        if isinstance(data, str): # [REAL]
-            data = data.encode() # [REAL]
-        pub = Ed25519PublicKey.from_public_bytes(base64.b64decode(pub_b64)) # [REAL] - 32 bytes
-        sig = base64.b64decode(sig_b64) # [REAL] - 64 bytes
-        pub.verify(sig, data) # [REAL] - verificación por cryptography
-        return True # [REAL]
-    except Exception: # [REAL]
-        return False # [REAL] - nunca True en except
+
+
+def _load_bytes(v):
+    import base64, pathlib
+    if isinstance(v, (bytes, bytearray)):
+        return bytes(v)
+    if isinstance(v, str):
+        pp = pathlib.Path(v)
+        if pp.exists() and pp.is_file():
+            return pp.read_bytes()
+        s = v.strip()
+        try:
+            d = base64.b64decode(s, validate=True)
+            if len(d) in (32, 64):
+                return d
+        except Exception:
+            pass
+        if len(s) in (64, 128) and all(c in "0123456789abcdefABCDEF" for c in s):
+            try:
+                return bytes.fromhex(s)
+            except Exception:
+                pass
+        return s.encode()
+    return bytes(v)
+
+def _load_pub(v):
+    import base64, pathlib
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    from cryptography.hazmat.primitives import serialization
+    if hasattr(v, "verify"):
+        return v
+    if isinstance(v, str):
+        pp = pathlib.Path(v)
+        if pp.exists() and pp.is_file():
+            raw = pp.read_bytes()
+            if b"BEGIN" in raw:
+                return serialization.load_pem_public_key(raw)
+            if len(raw) == 32:
+                return Ed25519PublicKey.from_public_bytes(raw)
+            return _load_pub(raw.decode().strip())
+        s = v.strip()
+        if "BEGIN" in s:
+            return serialization.load_pem_public_key(s.encode())
+        b = _load_bytes(s)
+        if len(b) == 32:
+            return Ed25519PublicKey.from_public_bytes(b)
+        raise ValueError("pubkey no es 32 bytes")
+    b = _load_bytes(v)
+    if len(b) == 32:
+        return Ed25519PublicKey.from_public_bytes(b)
+    return serialization.load_pem_public_key(b)
+
+def verify_ed25519_b64(sig_b64, data, pub_b64) -> bool:
+    try:
+        import base64
+        pub = _load_pub(pub_b64)
+        msg = _load_bytes(data)
+        sig_raw = _load_bytes(sig_b64)
+        if len(sig_raw) != 64:
+            try:
+                sig_raw = base64.b64decode(sig_raw.decode().strip())
+            except Exception:
+                pass
+        if len(sig_raw) != 64:
+            print(f"DEBUG sig len={len(sig_raw)} msg len={len(msg)}")
+            return False
+        pub.verify(sig_raw, msg)
+        return True
+    except Exception as e:
+        print(f"DEBUG verify falló: {e}")
+        return False
