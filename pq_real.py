@@ -1,13 +1,13 @@
-from dilithium_py.ml_dsa import ML_DSA_65 # [REAL] - librería dilithium-py, import exacto auditado
+from dilithium_py.ml_dsa import ML_DSA_87 # [REAL] - librería dilithium-py, import exacto auditado
 import json, pathlib # [REAL] - solo para leer vector, no cripto
 
-PK_LEN = 1952 # [REAL] - FIPS 204 ML-DSA-65
-SK_LEN = 4032 # [REAL] - FIPS 204 ML-DSA-65
-SIG_LEN = 3309 # [REAL] - FIPS 204 ML-DSA-65
+PK_LEN = 2592 # [REAL] - FIPS 204 ML-DSA-65
+SK_LEN = 4896 # [REAL] - FIPS 204 ML-DSA-65
+SIG_LEN = 4627 # [REAL] - FIPS 204 ML-DSA-65
 
 def keygen(): # [REAL]
     try: # [REAL] - fail-closed
-        pk, sk = ML_DSA_65.keygen() # [REAL] - keygen hecho por la librería
+        pk, sk = ML_DSA_87.keygen() # [REAL] - keygen hecho por la librería
         assert len(pk) == PK_LEN # [REAL] - a) test positivo tamaño
         assert len(sk) == SK_LEN # [REAL]
         return pk, sk # [REAL]
@@ -18,7 +18,7 @@ def sign(sk: bytes, msg: bytes) -> bytes: # [REAL]
     try: # [REAL]
         if len(sk) != SK_LEN: # [REAL]
             raise ValueError("sk incorrecta") # [REAL]
-        sig = ML_DSA_65.sign(sk, msg) # [REAL] - única operación cripto, librería
+        sig = ML_DSA_87.sign(sk, msg) # [REAL] - única operación cripto, librería
         assert len(sig) == SIG_LEN # [REAL]
         return sig # [REAL]
     except Exception as e: # [REAL]
@@ -28,7 +28,7 @@ def verify(pk: bytes, msg: bytes, sig: bytes) -> bool: # [REAL]
     try: # [REAL] - fail-closed
         if len(pk) != PK_LEN or len(sig) != SIG_LEN: # [REAL]
             return False # [REAL]
-        return bool(ML_DSA_65.verify(pk, msg, sig)) # [REAL] - verificación por librería
+        return bool(ML_DSA_87.verify(pk, msg, sig)) # [REAL] - verificación por librería
     except Exception: # [REAL]
         return False # [REAL] - nunca True en except
 

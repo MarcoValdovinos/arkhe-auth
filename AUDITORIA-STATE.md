@@ -20,7 +20,7 @@ hallazgos:
   A10: store readJsonl omite corruptas ultimas 2 lineas, recoverTail trunca sin backup
   A11: lock stale 5min pid reuse race en store.js
   A12: test_fuzz solo hashlib, no fuzz signer/verifier/guardian
-  A13: dilithium-py 1.5.1 vs ML-DSA-87 usado en tests, verificar version real
+  A13-RESUELTO: pq_real.py alineado a ML_DSA_87 (era 65); descripcion/ejemplo/test ya 87
 fase: 1-consistencia-cripto
   A14: anchor.js codigo muerto sin caller, appendFile sin fsync/lock
   A15: verifyInclusion null continue OK, A09 resuelto
@@ -68,7 +68,7 @@ fase: 4-CI/CD INICIO
   F4-3: python 3.12 test vs 3.11 fuzz
   FASE4-PENDIENTE: confirmar test negativo firma PQC en test_signer/offline_verify
   FASE4-CIERRE-REAL: test_tampered_fails negativo SI en CI
-  F4-4: test_offline_verify ML-DSA-87 vs evidencia ML-DSA-65, documentar mapeo
+  F4-4-RESUELTO: unified a ML-DSA-87 en pq_real.py; ejemplo+test ya en 87
 fase: 5-docs INICIO arquitectura.md paths reales + receipt versionado propuesto
   FASE5-0: docs/ARCHITECTURE.md YA existe, NO crear arquitectura.md duplicado
   FASE5-PATHS: api/main+guardian, arkhe_auth/arkhe_invariants solo, kronos monorepo pnpm, evidencia-solfeggio bloques+PQC+pacto
