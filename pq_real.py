@@ -1,9 +1,9 @@
 from dilithium_py.ml_dsa import ML_DSA_87 # [REAL] - librería dilithium-py, import exacto auditado
 import json, pathlib # [REAL] - solo para leer vector, no cripto
 
-PK_LEN = 2592 # [REAL] - FIPS 204 ML-DSA-65
-SK_LEN = 4896 # [REAL] - FIPS 204 ML-DSA-65
-SIG_LEN = 4627 # [REAL] - FIPS 204 ML-DSA-65
+PK_LEN = 2592 # [REAL] - FIPS 204 ML-DSA-87
+SK_LEN = 4896 # [REAL] - FIPS 204 ML-DSA-87
+SIG_LEN = 4627 # [REAL] - FIPS 204 ML-DSA-87
 
 def keygen(): # [REAL]
     try: # [REAL] - fail-closed
@@ -46,7 +46,7 @@ def test_negativo(): # [REAL] - b)
     assert verify(pk, b"ALTERADO", sign(sk, b"original")) is False # [REAL]
     print("✅ NEGATIVO firma alterada -> False, mensaje alterado -> False") # [REAL]
 
-def test_nist_vector(path="ml-dsa-65-nist-vector.json"): # [REAL] - c)
+def test_nist_vector(path="ml-dsa-87-nist-vector.json"): # [REAL] - c)
     p = pathlib.Path(path) # [REAL]
     if not p.exists(): # [REAL]
         print(f"⚠️ NIST SALTADO: falta {path} - descárgalo de ACVP, no invento bytes") # [PLACEHOLDER] - archivo pendiente, no fingo pass
