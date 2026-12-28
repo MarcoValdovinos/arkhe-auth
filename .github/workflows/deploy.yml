@@ -1,0 +1,66 @@
+name: Deploy
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  deploy:
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare
+
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: dist-merkle
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: .
+
+      - name: Verify artifact merkle
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib, json, sys
+          from pathlib import Path
+
+          def merkle(hashes):
+              if not hashes: return "0"*64
+              level = hashes[:]
+              while len(level) > 1:
+                  nxt = []
+                  for i in range(0, len(level), 2):
+                      l = level[i]; r = level[i+1] if i+1 < len(level) else l
+                      nxt.append(hashlib.sha256((l+r).encode()).hexdigest())
+                  level = nxt
+              return level[0]
+
+          expected = json.loads(Path("dist.merkle").read_text())["root"]
+          files = sorted(p for p in Path(".").rglob("*") if p.is_file() and ".git" not in p.parts and p.name != "dist.merkle")
+          actual = merkle([hashlib.sha256(p.read_bytes()).hexdigest() for p in files])
+
+          if actual != expected:
+              print(f"FAIL merkle mismatch\n  expected={expected}\n  actual={actual}")
+              sys.exit(1)
+          print(f"OK merkle={actual}")
+          PYEOF
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

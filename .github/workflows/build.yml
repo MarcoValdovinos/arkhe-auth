@@ -1,0 +1,51 @@
+name: Build
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Compute artifact merkle
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib, json
+          from pathlib import Path
+
+          def merkle(hashes):
+              if not hashes: return "0"*64
+              level = hashes[:]
+              while len(level) > 1:
+                  nxt = []
+                  for i in range(0, len(level), 2):
+                      l = level[i]; r = level[i+1] if i+1 < len(level) else l
+                      nxt.append(hashlib.sha256((l+r).encode()).hexdigest())
+                  level = nxt
+              return level[0]
+
+          files = sorted(p for p in Path(".").rglob("*") if p.is_file() and ".git" not in p.parts)
+          hashes = [hashlib.sha256(p.read_bytes()).hexdigest() for p in files]
+          root = merkle(hashes)
+          Path("dist.merkle").write_text(json.dumps({"root": root, "file_count": len(files)}, indent=2))
+          print(f"merkle={root}")
+          PYEOF
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist-merkle
+          path: dist.merkle
+          retention-days: 90
