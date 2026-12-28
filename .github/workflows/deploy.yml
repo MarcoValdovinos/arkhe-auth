@@ -60,12 +60,22 @@ jobs:
 
       - name: Sanitize Cloudflare credentials
         run: |
-          echo "CLOUDFLARE_ACCOUNT_ID=$(printf '%s' '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' | tr -d '[:space:]')" >> $GITHUB_ENV
-          echo "CLOUDFLARE_API_TOKEN=$(printf '%s' '${{ secrets.CLOUDFLARE_API_TOKEN }}' | tr -d '[:space:]')" >> $GITHUB_ENV
+          TOKEN=$(printf '%s' '${{ secrets.CLOUDFLARE_API_TOKEN }}' | tr -d '[:space:]' | sed 's/^Bearer //')
+          ACCOUNT=$(printf '%s' '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' | tr -d '[:space:]')
+          echo "CLOUDFLARE_API_TOKEN=$TOKEN" >> $GITHUB_ENV
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACCOUNT" >> $GITHUB_ENV
+          echo "token_length=${#TOKEN}"
+          echo "account_length=${#ACCOUNT}"
 
-      - name: Deploy to Cloudflare Workers
-        uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+      - name: Verify Cloudflare token
+        run: |
+          RESP=$(curl -s https://api.cloudflare.com/client/v4/user/tokens/verify \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          echo "$RESP" | head -c 400
+          echo
+          echo "$RESP" | grep -q '"status":"active"' && echo "TOKEN OK" || (echo "TOKEN INVALID"; exit 1)
+
+      - name: Install Wrangler and deploy
+        run: |
+          npm install -g wrangler@4
+          wrangler deploy
