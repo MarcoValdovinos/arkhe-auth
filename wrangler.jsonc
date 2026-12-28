@@ -1,5 +1,8 @@
 {
   "name": "arkhe-auth",
   "compatibility_date": "2026-12-27",
-  "previews": {}
+  "previews": {},
+  "assets": {
+    "directory": "./dist"
+  }
 }
