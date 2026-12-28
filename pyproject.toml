@@ -27,7 +27,7 @@ Homepage = "https://github.com/MarcoValdovinos/arkhe-auth"
 py-modules = ["launcher"]
 
 [tool.setuptools.packages.find]
-include = ["core*", "arkhe_auth*"]
+include = ["core*", "arkhe_auth*", "mcp_server*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
