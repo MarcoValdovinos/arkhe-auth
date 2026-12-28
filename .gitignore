@@ -12,7 +12,6 @@ dream.py
 node_modules/
 linux/
 arkhe-global/vault/auth-*/
-arkhe-global/vault/auth-*/
 dist-v104/
 dist*/
 audit_*.json
@@ -30,14 +29,12 @@ demo-document.txt
 demo-document.txt.sig
 demo-key.pem
 arkhe-key.pem
-
 # Build artifacts
 main
 *.egg-info/
 dist/
 build-out/*
 !build-out/.gitkeep
-
 # ARKHE 2.0 artifacts
 arkhe-audit.jsonl
 attestation.json
@@ -58,14 +55,11 @@ webhook.log
 Kronos3Hash_IP_Deposit_v1.1.zip
 *.zip
 kronos3hash-protocol/
-
 # Evidencia real SI sube, pruebas NO
 !solfeggio.sha256.ots
 !docs/evidencia-solfeggio/*.ots
-
 *.bak
 *.ots.bak
 abi_min_backup.json
-*.bak
 audit_todos.log
 repos.txt
