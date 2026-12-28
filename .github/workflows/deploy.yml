@@ -1,4 +1,4 @@
-# (o vi, o el editor que uses)name: Deploy
+name: Deploy
 on:
   workflow_run:
     workflows: [Build]
@@ -57,6 +57,11 @@ jobs:
               sys.exit(1)
           print(f"OK merkle={actual}")
           PYEOF
+
+      - name: Sanitize Cloudflare credentials
+        run: |
+          echo "CLOUDFLARE_ACCOUNT_ID=$(printf '%s' '${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' | tr -d '[:space:]')" >> $GITHUB_ENV
+          echo "CLOUDFLARE_API_TOKEN=$(printf '%s' '${{ secrets.CLOUDFLARE_API_TOKEN }}' | tr -d '[:space:]')" >> $GITHUB_ENV
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
