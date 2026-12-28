@@ -28,3 +28,6 @@ py-modules = ["launcher"]
 
 [tool.setuptools.packages.find]
 include = ["core*", "arkhe_auth*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
