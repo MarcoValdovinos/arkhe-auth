@@ -124,10 +124,8 @@ def anchor_hash(
         msg = str(exc)
         if "404" in msg or "Not Found" in msg:
             raise RuntimeError(
-                f"anchor repo {repo} does not exist. Create it once:
-"
-                f"  gh repo create {repo} --public
-"
+                f"anchor repo {repo} does not exist. Create it once:\n"
+                f"  gh repo create {repo} --public\n"
                 f"  # then bootstrap README (see docs/recipes/anchor-to-github.md)"
             ) from exc
         raise
