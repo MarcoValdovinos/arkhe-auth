@@ -63,3 +63,5 @@ kronos3hash-protocol/
 abi_min_backup.json
 audit_todos.log
 repos.txt
+public/*.sig
+*.sig
