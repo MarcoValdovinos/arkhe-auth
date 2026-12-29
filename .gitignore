@@ -65,3 +65,4 @@ audit_todos.log
 repos.txt
 public/*.sig
 *.sig
+*.pq.sig

@@ -48,3 +48,11 @@ You prove WHO, not just WHAT.
 ## Example
 Input: sign public/index.html
 Output: public/index.html.sig + pubkey + anchor 94d8616...
+
+## PQ Variant - ML-DSA-87 (FIPS 204)
+- Use for high-value docs, long-term authorship, "quantum-proof".
+- Keygen: ./skills/arkhe-sign/scripts/keygen-pq.sh
+- Sign: ./skills/arkhe-sign/scripts/sign-pq.sh <file> -> <file>.pq.sig (~4627 bytes)
+- Verify: ./skills/arkhe-sign/scripts/verify-pq.sh <file>
+- Anchor the .pq.sig file too, like you did with .sig
+- Rule: Ed25519 for everyday, ML-DSA-87 for what must survive 10+ years.
