@@ -15,3 +15,5 @@ Skills for AI agents to use Arkhe Auth as infrastructure.
 - Anchor hashes, never files.
 - Never anchor secrets.
 - Verify with `python3 -m api.anchor --verify <hash> <commit_sha>`
+
+- [arkhe-sign](arkhe-sign/SKILL.md) - Sign with Ed25519, verify fail-closed, then anchor. `scripts/sign-file.sh <file>`
