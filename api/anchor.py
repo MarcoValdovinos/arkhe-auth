@@ -50,8 +50,7 @@ def _gh_api(method: str, path: str, body: Optional[dict] = None) -> Any:
         )
     if result.returncode != 0:
         raise RuntimeError(
-            f"gh api {method} {path} failed (rc={result.returncode}):\n"
-"
+        f"gh api {method} {path} failed (rc={result.returncode}):\n"
             f"{result.stderr.strip()}"
         )
     if not result.stdout.strip():
