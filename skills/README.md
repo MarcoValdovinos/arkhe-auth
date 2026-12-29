@@ -19,3 +19,4 @@ Skills for AI agents to use Arkhe Auth as infrastructure.
 - [arkhe-sign](arkhe-sign/SKILL.md) - Sign with Ed25519, verify fail-closed, then anchor. `scripts/sign-file.sh <file>`
 - [arkhe-verify](arkhe-verify/SKILL.md) - Audit only, no private key. `scripts/verify-all.sh <file> <commit> <commit_sig> <commit_pq>`
 - [arkhe-verify](arkhe-verify/SKILL.md) - Audit only, no private key. scripts/verify-all.sh <file> <commit> <commit_sig> <commit_pq>
+- [arkhe-bitcoin](arkhe-bitcoin/SKILL.md) - Anchor to Bitcoin via OpenTimestamps, no wallet. scripts/stamp.sh <file>
