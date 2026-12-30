@@ -66,3 +66,5 @@ repos.txt
 public/*.sig
 *.sig
 *.pq.sig
+*.ots
+examples/receipts-demo/
