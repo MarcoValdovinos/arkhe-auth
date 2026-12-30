@@ -6,3 +6,4 @@ Short, single-task cheatsheets for arkhe-auth.
 - [ML-DSA-87 sign/verify](pq-sign-verify.md) - Post-quantum keygen/sign/verify, FIPS 204 sizes, NIST vector pending.
 - [Ed25519 sign/verify](ed25519-sign-verify.md) - Ed25519 + SHA-256, fail-closed negative cases.
 - [Anchor to GitHub](anchor-to-github.md) - Public, timestamped proof via a commit.
+- [Sign and verify receipts](receipts.md) - Portable proof of agent actions.
