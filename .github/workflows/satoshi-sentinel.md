@@ -12,6 +12,10 @@ engine:
 safe-outputs:
   create-issue:
     max: 1
+network:
+  allowed:
+    - mempool.space
+    - freeapi.robtex.com
 ---
 
 # SATOSHI-SENTINEL - KRONOS
@@ -36,7 +40,6 @@ Proteger, no atacar. Migrar a PQC antes de la cuantica.
 
 ## TAREA DEL AGENTE
 Eres un agente de seguridad defensivo. No atacar, no intentar recuperar llaves, no usar llaves privadas.
-
 1. Lee la lista de direcciones P2PK de Satoshi en satoshi_70.txt si existe en el repo, si no, usa las direcciones de los bloques 0-70.
 2. Para cada direccion, consulta:
    - https://mempool.space/api/address/<direccion>
@@ -53,6 +56,7 @@ Eres un agente de seguridad defensivo. No atacar, no intentar recuperar llaves, 
 5. Entrega SIEMPRE un artefacto de detection con veredicto: SIN_MOVIMIENTO o ALERTA, con fecha, direccion revisada, hash de la respuesta de mempool, y lista de checks.
 6. Si el veredicto es ALERTA, crea un issue titulado "ALERTA: Posible ataque cuantico a fondos de Satoshi" con evidencia, sin llaves privadas.
 7. Si no hay movimiento, NO crees issue de alerta, solo deja el artefacto de detection.
+8. Si mempool.space no responde o esta bloqueado, NO uses report_missing_tool como unica salida. Entrega de todos modos el artefacto de detection con veredicto SIN_VERIFICAR, con fecha, error de red, y lista de checks intentados.
 
 ## REGLA DURA
 No se da por bueno un run sin: agent success + tokenCount > 0 + artefacto de detection + sin report_incomplete.
