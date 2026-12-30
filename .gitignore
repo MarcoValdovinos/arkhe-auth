@@ -69,3 +69,4 @@ public/*.sig
 *.ots
 examples/receipts-demo/
 examples/bundle-demo/
+examples/chain-demo/

@@ -1,0 +1,46 @@
+# arkhe-auth
+
+> Forensic proof bundles for AI agent actions. Sign, verify, anchor, chain.
+
+## Recipes
+
+- [Deploy](docs/recipes/cloudflare-workers-deploy.md) - Cloudflare Workers Builds auto-deploy
+- [ML-DSA-87](docs/recipes/pq-sign-verify.md) - Post-quantum sign/verify
+- [Ed25519](docs/recipes/ed25519-sign-verify.md) - Ed25519 + SHA-256 fail-closed
+- [Anchor to GitHub](docs/recipes/anchor-to-github.md) - Public timestamped proof via commit
+- [Receipts](docs/recipes/receipts.md) - Portable signed receipts
+- [Bundles](docs/recipes/bundles.md) - One file, offline verifiable
+- [Chains](docs/recipes/chains.md) - Ordered bundles prove a workflow
+
+## Core modules
+
+- `core/receipt.py` - sign_action, verify_receipt, verify_chain
+- `core/witness.py` - witness_receipt, verify_witness
+- `core/bundle.py` - create_bundle, verify_bundle
+- `core/chain.py` - create_chain, verify_chain
+- `core/signer/signer.py` - sign_artifact (Ed25519)
+- `core/verifier/verifier.py` - verify_ed25519_b64, verify_receipt
+- `pq_real.py` - ML-DSA-87 keygen/sign/verify
+- `api/anchor.py` - anchor_hash, verify_anchor (GitHub)
+- `api/bundle.py` - CLI for bundles
+- `api/chain.py` - CLI for chains
+- `mcp_server/server.py` - MCP tools: get_public_keys, verify_example, verify_artifact
+
+## Quick start
+
+    pip install arkhe-auth
+    from core.receipt import sign_action, load_privkey_pem
+    r = sign_action(priv, "agent@org", "deploy", {"target": "prod"})
+    print(r.to_dict())
+
+## Verify offline
+
+    from core.bundle import verify_bundle
+    report = verify_bundle(bundle_dict, check_anchors=False)
+    assert report.ok
+
+## Demo
+
+    python3 examples/demo-receipts.py
+    python3 examples/demo-bundle.py
+    python3 examples/demo-chain.py

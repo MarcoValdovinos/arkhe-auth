@@ -8,3 +8,4 @@ Short, single-task cheatsheets for arkhe-auth.
 - [Anchor to GitHub](anchor-to-github.md) - Public, timestamped proof via a commit.
 - [Sign and verify receipts](receipts.md) - Portable proof of agent actions.
 - [Build a proof bundle](bundles.md) - One file, offline verifiable.
+- [Build a proof chain](chains.md) - Ordered bundles prove a workflow.
