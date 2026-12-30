@@ -68,3 +68,4 @@ public/*.sig
 *.pq.sig
 *.ots
 examples/receipts-demo/
+examples/bundle-demo/

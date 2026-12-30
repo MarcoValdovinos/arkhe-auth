@@ -7,3 +7,4 @@ Short, single-task cheatsheets for arkhe-auth.
 - [Ed25519 sign/verify](ed25519-sign-verify.md) - Ed25519 + SHA-256, fail-closed negative cases.
 - [Anchor to GitHub](anchor-to-github.md) - Public, timestamped proof via a commit.
 - [Sign and verify receipts](receipts.md) - Portable proof of agent actions.
+- [Build a proof bundle](bundles.md) - One file, offline verifiable.
