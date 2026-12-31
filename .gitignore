@@ -70,3 +70,4 @@ public/*.sig
 examples/receipts-demo/
 examples/bundle-demo/
 examples/chain-demo/
+examples/bitcoin-anchor-demo/

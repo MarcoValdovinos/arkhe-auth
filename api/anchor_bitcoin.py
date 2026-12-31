@@ -64,7 +64,7 @@ def anchor_hash_bitcoin(
         f.write_text(artifact_hash, encoding="utf-8")
         cmd = [ots_bin, "stamp", str(f)]
         if calendar:
-            cmd += ["-c", calendar]
+            cmd += ["-c", calendar, "-m", "1"]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
         if r.returncode != 0:
             raise RuntimeError(f"ots stamp failed: {r.stderr.strip()}")
@@ -178,25 +178,58 @@ def inspect_bitcoin_anchor(ots_b64: str, *, timeout: int = 60) -> dict:
         }
 
 
+
+
 def _cli(argv: list[str]) -> int:
     if not argv:
-        print("usage:\n  python -m api.anchor_bitcoin stamp <hash64>\n"
-              "  python -m api.anchor_bitcoin verify <hash64> <ots_b64> [--upgrade]")
+        print("usage:\n  stamp <hash64> [--out FILE]\n"
+              "  verify <anchor.json> [--upgrade]\n"
+              "  info <anchor.json>")
         return 1
+
     if argv[0] == "stamp":
-        res = anchor_hash_bitcoin(argv[1])
-        print(json.dumps(res, indent=2))
+        hash64 = argv[1]
+        out = None
+        if "--out" in argv:
+            idx = argv.index("--out")
+            out = argv[idx + 1]
+        res = anchor_hash_bitcoin(hash64)
+        if out:
+            Path(out).write_text(json.dumps(res, indent=2) + "\n")
+            print(f"written: {out}")
+            print(f"ots_size: {res['ots_size']}")
+        else:
+            print(json.dumps(res, indent=2))
         return 0
+
     if argv[0] == "verify":
-        if len(argv) < 3:
-            print("usage: verify <hash64> <ots_b64> [--upgrade]")
-            return 1
+        anchor_path = Path(argv[1])
         up = "--upgrade" in argv
-        res = verify_bitcoin_anchor(argv[1], argv[2], upgrade=up)
-        print(json.dumps({k: v for k, v in res.items() if k != "raw"}, indent=2))
+        data = json.loads(anchor_path.read_text())
+        res = verify_bitcoin_anchor(
+            data["artifact_hash"], data["ots_b64"], upgrade=up,
+        )
+        # Save back if upgraded
+        if up and res.get("ots_b64") and res["ots_b64"] != data["ots_b64"]:
+            data["ots_b64"] = res["ots_b64"]
+            data["ots_size"] = res["ots_size"]
+            data["upgraded_at"] = _now()
+            if res["confirmed"]:
+                data["confirmed"] = True
+            anchor_path.write_text(json.dumps(data, indent=2) + "\n")
+            print(f"upgraded: {anchor_path}")
+        out = {k: v for k, v in res.items() if k != "raw"}
+        out["raw_preview"] = (res.get("raw") or "")[:200]
+        print(json.dumps(out, indent=2))
         return 0 if res["ok"] else 2
+
+    if argv[0] == "info":
+        anchor_path = Path(argv[1])
+        data = json.loads(anchor_path.read_text())
+        res = inspect_bitcoin_anchor(data["ots_b64"])
+        out = {k: v for k, v in res.items() if k != "raw"}
+        out["raw_preview"] = (res.get("raw") or "")[:200]
+        print(json.dumps(out, indent=2))
+        return 0 if res["ok"] else 2
+
     return 1
-
-
-if __name__ == "__main__":
-    sys.exit(_cli(sys.argv[1:]))
