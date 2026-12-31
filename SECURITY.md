@@ -1,20 +1,21 @@
 # Security Policy
 
-## Supported Versions
+For security vulnerabilities in arkhe-auth, report privately:
 
-| Version | Supported |
-|---|---|
-| 1.x.x | Yes |
-| < 1.0 | No |
+**Email:** marco.a.rojas.v@hotmail.com
 
-## Reporting a Vulnerability
+Do not open public GitHub issues for security reports.
 
-Report privately via GitHub Security Advisories: https://github.com/MarcoValdovinos/ARKHE-AUTH--_-/security/advisories/new
+We aim to respond within 72 hours.
 
-Acknowledgment within 72 hours. Fix within 60 days.
+## Scope
 
-## Cryptographic Details
+- core/*
+- api/*
+- mcp_server/*
+- pq_real.py
 
-- SHA-256, Ed25519, ML-DSA-87, ML-KEM-768
-- No custom cryptography
-- Libraries: hashlib, cryptography, liboqs-python
+## Out of scope
+
+- Third-party dependencies (report upstream)
+- Deployment infrastructure (Cloudflare Workers, GitHub Pages)
