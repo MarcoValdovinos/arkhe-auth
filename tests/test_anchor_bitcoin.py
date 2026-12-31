@@ -22,7 +22,7 @@ def test_anchor_hash_bitcoin_happy():
 
     def fake_run(cmd, **kw):
         # ots stamp <file>  -> create <file>.ots
-        target = cmd[3]
+        target = cmd[2]
         from pathlib import Path
         Path(target + ".ots").write_bytes(fake_ots)
         class R: returncode = 0; stdout = "stamp ok"; stderr = ""

@@ -118,8 +118,8 @@ def verify_bitcoin_anchor(
             capture_output=True, text=True, timeout=timeout,
         )
         out = (r.stdout or "") + (r.stderr or "")
-        confirmed = "Bitcoin block" in out or "Success!" in out
-        pending = "Pending confirmation" in out
+        confirmed = "attests existence" in out
+        pending = "Pending confirmation" in out and not confirmed
         return {
             "ok": r.returncode == 0,
             "confirmed": confirmed,
