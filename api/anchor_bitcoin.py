@@ -114,7 +114,7 @@ def verify_bitcoin_anchor(
             )
 
         r = subprocess.run(
-            [ots_bin, "verify", "-d", str(f), str(ots_path)],
+            [ots_bin, "verify", "-f", str(f), str(ots_path)],
             capture_output=True, text=True, timeout=timeout,
         )
         out = (r.stdout or "") + (r.stderr or "")
@@ -124,6 +124,31 @@ def verify_bitcoin_anchor(
             "ok": r.returncode == 0,
             "confirmed": confirmed,
             "pending": pending,
+            "raw": out,
+        }
+
+
+def inspect_bitcoin_anchor(ots_b64: str, *, timeout: int = 60) -> dict:
+    """Inspect OTS proof structure without Bitcoin Core.
+
+    Uses `ots info`, which parses the proof but does NOT verify against
+    Bitcoin blocks. Useful when no Bitcoin Core node is available.
+    Returns raw output + a boolean flag for whether a Bitcoin block is
+    mentioned (structural, not verified).
+    """
+    ots_bin = _ots()
+    with tempfile.TemporaryDirectory() as td:
+        ots_path = Path(td) / "proof.ots"
+        ots_path.write_bytes(base64.b64decode(ots_b64))
+        r = subprocess.run(
+            [ots_bin, "info", str(ots_path)],
+            capture_output=True, text=True, timeout=timeout,
+        )
+        out = (r.stdout or "") + (r.stderr or "")
+        return {
+            "ok": r.returncode == 0,
+            "has_bitcoin_attestation": "BitcoinBlockHeaderAttestation" in out,
+            "has_pending_attestation": "PendingAttestation" in out,
             "raw": out,
         }
 
