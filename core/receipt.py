@@ -22,6 +22,7 @@ Format (JSON, canonical):
 from __future__ import annotations
 
 import base64
+import copy
 import hashlib
 import json
 from dataclasses import dataclass, field
@@ -97,14 +98,20 @@ class Receipt:
     v: int = 1
 
     def signed_body(self) -> dict:
-        """The exact dict that gets hashed and signed."""
+        """The exact dict that gets hashed and signed.
+
+        Returns data as a deep copy so callers can safely mutate the
+        returned dict without affecting this Receipt or other dicts
+        produced by to_dict(). Prevents the mutation bug where tampering
+        data in one test vector silently mutated state used by others.
+        """
         return {
             "v": self.v,
             "actor": self.actor,
             "actor_key_id": self.actor_key_id,
             "action": self.action,
             "at": self.at,
-            "data": self.data,
+            "data": copy.deepcopy(self.data),
             "previous_receipt": self.previous_receipt,
         }
 

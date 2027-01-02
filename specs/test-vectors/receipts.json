@@ -80,7 +80,7 @@
         "action": "read",
         "at": "2026-12-31T00:00:00Z",
         "data": {
-          "file": "EVIL.md"
+          "file": "README.md"
         },
         "previous_receipt": null,
         "id": "bd384fdb69375f0765d457fe20d4f80f83ca43b34c571c6d6cc5d77ed62576ab",
