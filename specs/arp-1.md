@@ -142,7 +142,7 @@ Compatible with RFC 8785 for the field types used in ARP-1.
 
 ### 4.2 Hash
 
-SHA-256 (FIPS 180-4). All <sha256-hex> fields are lowercase 64-char hex.
+SHA-256 (FIPS 180-4). All `<sha256-hex>` fields are lowercase 64-char hex.
 
 ### 4.3 Signatures
 
@@ -169,7 +169,7 @@ Fail-closed: any exception returns (False, reason).
 ### 5.2 verify_witness(att, witness_pubkey)
 
 Same as 5.1 for fields: v, witness_id, witness_key_id, receipt_id,
-witnessed_at, note. Signature at att["signature"].
+witnessed_at, note. Signature at `att["signature"]`.
 The witness receipt_id binding is verified by caller (5.3).
 
 ### 5.3 verify_bundle(bundle, offline=False)
