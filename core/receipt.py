@@ -124,6 +124,7 @@ def sign_action(
     *,
     previous_receipt: Optional[str] = None,
     pq_sign: Optional[Callable[[bytes], bytes]] = None,
+    at: Optional[str] = None,
 ) -> Receipt:
     """Sign an agent action into a Receipt.
 
@@ -135,15 +136,20 @@ def sign_action(
         previous_receipt: Hex id of the previous receipt for chaining.
         pq_sign: Optional callable(bytes) -> signature bytes for an
             additional ML-DSA-87 signature (archival strength).
+        at: Optional RFC 3339 timestamp. If omitted, uses current UTC.
+            Pass explicit value for deterministic test vectors.
 
     Returns:
         Receipt with id and signature_ed25519 filled.
     """
+    if at is None:
+        at = _now()
     r = Receipt(
         actor=actor,
         action=action,
         data=data,
         previous_receipt=previous_receipt,
+        at=at,
         actor_key_id=key_id_from_pubkey(priv.public_key()),
     )
     body = canonical(r.signed_body())
