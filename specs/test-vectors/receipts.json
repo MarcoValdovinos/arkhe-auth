@@ -1,0 +1,96 @@
+{
+  "arp": 1,
+  "type": "receipt",
+  "vectors": [
+    {
+      "name": "receipt-basic",
+      "description": "Single receipt, one data field",
+      "input": {
+        "actor_seed_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+        "actor": "test-actor",
+        "action": "read",
+        "data": {
+          "file": "README.md"
+        },
+        "at": "2026-12-31T00:00:00Z",
+        "previous_receipt": null
+      },
+      "output": {
+        "id": "bd384fdb69375f0765d457fe20d4f80f83ca43b34c571c6d6cc5d77ed62576ab",
+        "actor_key_id": "34750f98bd59fcfc",
+        "signature_ed25519": "9Fnppsb6ztrnOdkEnfEDbcFG7Y0vg9snaZovCJReFmZb2CA/hl8+VZHGwBrWUPWuiqhqLY+ljTrZvz6bs2XIAg=="
+      },
+      "verify": {
+        "ok": true,
+        "reason": ""
+      }
+    },
+    {
+      "name": "receipt-chained",
+      "description": "Receipt with previous_receipt set",
+      "input": {
+        "actor_seed_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+        "actor": "test-actor",
+        "action": "deploy",
+        "data": {
+          "sha": "abc123"
+        },
+        "at": "2026-12-31T00:00:01Z",
+        "previous_receipt": "bd384fdb69375f0765d457fe20d4f80f83ca43b34c571c6d6cc5d77ed62576ab"
+      },
+      "output": {
+        "id": "0c0a5d6885b84445dca63045b848569cbad5e716a2503a19482cf29bd58ef461",
+        "actor_key_id": "34750f98bd59fcfc",
+        "signature_ed25519": "M/v8QP/nIQVVyHJqRRf+ezlvLaCalsIzb64vqo4qTu6c8w4YX7srVjmEbV9Rl+kcygsb2FOen5N20ENloFn6Cg=="
+      },
+      "verify": {
+        "ok": true,
+        "reason": ""
+      }
+    },
+    {
+      "name": "receipt-tampered-data",
+      "description": "Data modified after signing \u2014 verify must fail",
+      "input": {
+        "v": 1,
+        "actor": "test-actor",
+        "actor_key_id": "34750f98bd59fcfc",
+        "action": "read",
+        "at": "2026-12-31T00:00:00Z",
+        "data": {
+          "file": "EVIL.md"
+        },
+        "previous_receipt": null,
+        "id": "bd384fdb69375f0765d457fe20d4f80f83ca43b34c571c6d6cc5d77ed62576ab",
+        "signature_ed25519": "9Fnppsb6ztrnOdkEnfEDbcFG7Y0vg9snaZovCJReFmZb2CA/hl8+VZHGwBrWUPWuiqhqLY+ljTrZvz6bs2XIAg==",
+        "signature_ml_dsa_87": ""
+      },
+      "verify": {
+        "ok": false,
+        "reason_contains": "id mismatch"
+      }
+    },
+    {
+      "name": "receipt-tampered-sig",
+      "description": "Signature byte flipped \u2014 verify must fail",
+      "input": {
+        "v": 1,
+        "actor": "test-actor",
+        "actor_key_id": "34750f98bd59fcfc",
+        "action": "read",
+        "at": "2026-12-31T00:00:00Z",
+        "data": {
+          "file": "README.md"
+        },
+        "previous_receipt": null,
+        "id": "bd384fdb69375f0765d457fe20d4f80f83ca43b34c571c6d6cc5d77ed62576ab",
+        "signature_ed25519": "C1nppsb6ztrnOdkEnfEDbcFG7Y0vg9snaZovCJReFmZb2CA/hl8+VZHGwBrWUPWuiqhqLY+ljTrZvz6bs2XIAg==",
+        "signature_ml_dsa_87": ""
+      },
+      "verify": {
+        "ok": false,
+        "reason_contains": "signature"
+      }
+    }
+  ]
+}

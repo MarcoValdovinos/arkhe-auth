@@ -22,6 +22,7 @@ Format (JSON, canonical):
 from __future__ import annotations
 
 import base64
+import copy
 import hashlib
 import json
 from dataclasses import dataclass, field
@@ -97,14 +98,20 @@ class Receipt:
     v: int = 1
 
     def signed_body(self) -> dict:
-        """The exact dict that gets hashed and signed."""
+        """The exact dict that gets hashed and signed.
+
+        Returns data as a deep copy so callers can safely mutate the
+        returned dict without affecting this Receipt or other dicts
+        produced by to_dict(). Prevents the mutation bug where tampering
+        data in one test vector silently mutated state used by others.
+        """
         return {
             "v": self.v,
             "actor": self.actor,
             "actor_key_id": self.actor_key_id,
             "action": self.action,
             "at": self.at,
-            "data": self.data,
+            "data": copy.deepcopy(self.data),
             "previous_receipt": self.previous_receipt,
         }
 
@@ -124,6 +131,7 @@ def sign_action(
     *,
     previous_receipt: Optional[str] = None,
     pq_sign: Optional[Callable[[bytes], bytes]] = None,
+    at: Optional[str] = None,
 ) -> Receipt:
     """Sign an agent action into a Receipt.
 
@@ -135,15 +143,20 @@ def sign_action(
         previous_receipt: Hex id of the previous receipt for chaining.
         pq_sign: Optional callable(bytes) -> signature bytes for an
             additional ML-DSA-87 signature (archival strength).
+        at: Optional RFC 3339 timestamp. If omitted, uses current UTC.
+            Pass explicit value for deterministic test vectors.
 
     Returns:
         Receipt with id and signature_ed25519 filled.
     """
+    if at is None:
+        at = _now()
     r = Receipt(
         actor=actor,
         action=action,
         data=data,
         previous_receipt=previous_receipt,
+        at=at,
         actor_key_id=key_id_from_pubkey(priv.public_key()),
     )
     body = canonical(r.signed_body())

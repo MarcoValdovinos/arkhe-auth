@@ -1,0 +1,117 @@
+{
+  "arp": 1,
+  "type": "bundle",
+  "vectors": [
+    {
+      "name": "bundle-basic",
+      "description": "Bundle with 1 receipt, no witnesses",
+      "input": {
+        "v": 1,
+        "schema": "arkhe-bundle/v1",
+        "receipt": {
+          "v": 1,
+          "actor": "test-actor",
+          "actor_key_id": "34750f98bd59fcfc",
+          "action": "deploy",
+          "at": "2026-12-31T00:00:00Z",
+          "data": {
+            "target": "production"
+          },
+          "previous_receipt": null,
+          "id": "75e606aec91ee604e8f8be02d472654ce46676f0ec9ca2b0a90d4764ee4a5361",
+          "signature_ed25519": "7bLzkOl4q8occJKQFfsWi+KETuOZ4fwQP9xFYPLnOkvTaTvyNcoEZv4jdxZoD/QnC/Pp87cpZHdSNOa8zDC0CQ==",
+          "signature_ml_dsa_87": ""
+        },
+        "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+        "witnesses": [],
+        "anchors": [],
+        "created_at": "2027-01-02T15:08:49Z",
+        "bundle_id": "5716f8614e0f00902a40cf97d82380af9271429f9a473d0b92dda56b980d303c"
+      },
+      "verify": {
+        "ok": true
+      }
+    },
+    {
+      "name": "bundle-2-witnesses",
+      "description": "Bundle with 2 witnesses",
+      "input": {
+        "v": 1,
+        "schema": "arkhe-bundle/v1",
+        "receipt": {
+          "v": 1,
+          "actor": "test-actor",
+          "actor_key_id": "34750f98bd59fcfc",
+          "action": "deploy",
+          "at": "2026-12-31T00:00:00Z",
+          "data": {
+            "target": "production"
+          },
+          "previous_receipt": null,
+          "id": "75e606aec91ee604e8f8be02d472654ce46676f0ec9ca2b0a90d4764ee4a5361",
+          "signature_ed25519": "7bLzkOl4q8occJKQFfsWi+KETuOZ4fwQP9xFYPLnOkvTaTvyNcoEZv4jdxZoD/QnC/Pp87cpZHdSNOa8zDC0CQ==",
+          "signature_ml_dsa_87": ""
+        },
+        "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+        "witnesses": [
+          {
+            "v": 1,
+            "witness_id": "witness-1",
+            "witness_key_id": "6a3803d5f059902a",
+            "receipt_id": "75e606aec91ee604e8f8be02d472654ce46676f0ec9ca2b0a90d4764ee4a5361",
+            "witnessed_at": "2027-01-02T15:08:49Z",
+            "note": "",
+            "signature": "VQp9Mvvv8SG3B/gTQFWjn9pIW2D+SRLb8t3Z2brkdFs3t/Kq1sHgeafuOQkgBNQ2hpDeeci0S4iJwQlACe5kAA==",
+            "witness_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAgTl3Dqh9F19Wo1Rmw0x+zMuNipG07jeiXfYPW4/Js5Q=\n-----END PUBLIC KEY-----\n"
+          },
+          {
+            "v": 1,
+            "witness_id": "witness-2",
+            "witness_key_id": "b62e867fa2f33afe",
+            "receipt_id": "75e606aec91ee604e8f8be02d472654ce46676f0ec9ca2b0a90d4764ee4a5361",
+            "witnessed_at": "2027-01-02T15:08:49Z",
+            "note": "",
+            "signature": "X5YBHlNZA8RVTirFCwxd3//3To8OlxSQmSz5L+xZac+quc2L3Bhjt/JItrbvVrTBIv96dvAMae1UhU+KXwJVAw==",
+            "witness_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7UkoxijRwsbq6QM4kFmVYSlZJzpcY/k2NsFGFKyHN9E=\n-----END PUBLIC KEY-----\n"
+          }
+        ],
+        "anchors": [],
+        "created_at": "2027-01-02T15:08:49Z",
+        "bundle_id": "42fa3f71c6f025c44676dad12abeee39299a2275b0ce62c1532143718ca387e7"
+      },
+      "verify": {
+        "ok": true
+      }
+    },
+    {
+      "name": "bundle-tampered-receipt",
+      "description": "Receipt data changed \u2014 must fail",
+      "input": {
+        "v": 1,
+        "schema": "arkhe-bundle/v1",
+        "receipt": {
+          "v": 1,
+          "actor": "test-actor",
+          "actor_key_id": "34750f98bd59fcfc",
+          "action": "deploy",
+          "at": "2026-12-31T00:00:00Z",
+          "data": {
+            "target": "staging"
+          },
+          "previous_receipt": null,
+          "id": "75e606aec91ee604e8f8be02d472654ce46676f0ec9ca2b0a90d4764ee4a5361",
+          "signature_ed25519": "7bLzkOl4q8occJKQFfsWi+KETuOZ4fwQP9xFYPLnOkvTaTvyNcoEZv4jdxZoD/QnC/Pp87cpZHdSNOa8zDC0CQ==",
+          "signature_ml_dsa_87": ""
+        },
+        "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+        "witnesses": [],
+        "anchors": [],
+        "created_at": "2027-01-02T15:08:49Z",
+        "bundle_id": "5716f8614e0f00902a40cf97d82380af9271429f9a473d0b92dda56b980d303c"
+      },
+      "verify": {
+        "ok": false
+      }
+    }
+  ]
+}

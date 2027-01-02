@@ -1,0 +1,406 @@
+{
+  "arp": 1,
+  "type": "chain",
+  "vectors": [
+    {
+      "name": "chain-3-valid",
+      "description": "Chain of 3 bundles, all valid",
+      "input": {
+        "schema": "arkhe-chain/v1",
+        "v": 1,
+        "created_at": "2027-01-02T15:08:49Z",
+        "workflow_id": "test-workflow",
+        "workflow_metadata": {},
+        "bundles": [
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "read",
+              "at": "2026-12-31T00:00:00Z",
+              "data": {
+                "file": "config.yaml"
+              },
+              "previous_receipt": null,
+              "id": "c6b04cdc3edc12d2111ffd89aa4a0fa384cc245f531e5f5616d33de08537b978",
+              "signature_ed25519": "ESPPIlME7/LSgMYNUHkCCZ8OKv9QLK0PL3y+8yh9q7yTKSa7YnOk3Ca+VeR5NlRuAVnAiQUEgrJOvmvfXuWWAA==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "decide",
+              "at": "2026-12-31T00:00:01Z",
+              "data": {
+                "action": "deploy"
+              },
+              "previous_receipt": null,
+              "id": "e2a00b24c04ce9cea5b2bc62240154dcd5ea319253910827c5973ae29094360f",
+              "signature_ed25519": "Z113zSSo/RyuuzePKVZMGw7UKd4AO/E3dVbQpB+dbf80SpGoeDTA4WlY1tr4jgWYxK+9OW0/yKXahSJg2fyUBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "deploy",
+              "at": "2026-12-31T00:00:02Z",
+              "data": {
+                "target": "production"
+              },
+              "previous_receipt": null,
+              "id": "7df5db3c958ff4bb03ff2a3c96c3fb146ea48799afe48f7defd805151de97cb3",
+              "signature_ed25519": "/vRUTRr9Ih6xiaADu5TWgxlIn8k7mvqSxdLtAVM0MM+IqeEOD9p3R6RreluNbiSMoN7gu5ToHMJJHYDW8kiWBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5"
+          }
+        ],
+        "links": [
+          {
+            "from": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7",
+            "to": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "step_name": "decide",
+            "sequence": 1
+          },
+          {
+            "from": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "to": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5",
+            "step_name": "deploy",
+            "sequence": 2
+          }
+        ],
+        "chain_id": "b1d0e71c9241bde0ae0d6cdbe3e8692f53886a04da0b96dbe5b088a360653367"
+      },
+      "verify": {
+        "ok": true
+      }
+    },
+    {
+      "name": "chain-tampered-middle",
+      "description": "Middle bundle receipt data changed \u2014 must fail",
+      "input": {
+        "schema": "arkhe-chain/v1",
+        "v": 1,
+        "created_at": "2027-01-02T15:08:49Z",
+        "workflow_id": "test-workflow",
+        "workflow_metadata": {},
+        "bundles": [
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "read",
+              "at": "2026-12-31T00:00:00Z",
+              "data": {
+                "file": "config.yaml"
+              },
+              "previous_receipt": null,
+              "id": "c6b04cdc3edc12d2111ffd89aa4a0fa384cc245f531e5f5616d33de08537b978",
+              "signature_ed25519": "ESPPIlME7/LSgMYNUHkCCZ8OKv9QLK0PL3y+8yh9q7yTKSa7YnOk3Ca+VeR5NlRuAVnAiQUEgrJOvmvfXuWWAA==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "decide",
+              "at": "2026-12-31T00:00:01Z",
+              "data": {
+                "action": "NOOP"
+              },
+              "previous_receipt": null,
+              "id": "e2a00b24c04ce9cea5b2bc62240154dcd5ea319253910827c5973ae29094360f",
+              "signature_ed25519": "Z113zSSo/RyuuzePKVZMGw7UKd4AO/E3dVbQpB+dbf80SpGoeDTA4WlY1tr4jgWYxK+9OW0/yKXahSJg2fyUBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "deploy",
+              "at": "2026-12-31T00:00:02Z",
+              "data": {
+                "target": "production"
+              },
+              "previous_receipt": null,
+              "id": "7df5db3c958ff4bb03ff2a3c96c3fb146ea48799afe48f7defd805151de97cb3",
+              "signature_ed25519": "/vRUTRr9Ih6xiaADu5TWgxlIn8k7mvqSxdLtAVM0MM+IqeEOD9p3R6RreluNbiSMoN7gu5ToHMJJHYDW8kiWBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5"
+          }
+        ],
+        "links": [
+          {
+            "from": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7",
+            "to": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "step_name": "decide",
+            "sequence": 1
+          },
+          {
+            "from": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "to": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5",
+            "step_name": "deploy",
+            "sequence": 2
+          }
+        ],
+        "chain_id": "b1d0e71c9241bde0ae0d6cdbe3e8692f53886a04da0b96dbe5b088a360653367"
+      },
+      "verify": {
+        "ok": false
+      }
+    },
+    {
+      "name": "chain-reordered",
+      "description": "Bundles reordered \u2014 chain_id and links fail",
+      "input": {
+        "schema": "arkhe-chain/v1",
+        "v": 1,
+        "created_at": "2027-01-02T15:08:49Z",
+        "workflow_id": "test-workflow",
+        "workflow_metadata": {},
+        "bundles": [
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "read",
+              "at": "2026-12-31T00:00:00Z",
+              "data": {
+                "file": "config.yaml"
+              },
+              "previous_receipt": null,
+              "id": "c6b04cdc3edc12d2111ffd89aa4a0fa384cc245f531e5f5616d33de08537b978",
+              "signature_ed25519": "ESPPIlME7/LSgMYNUHkCCZ8OKv9QLK0PL3y+8yh9q7yTKSa7YnOk3Ca+VeR5NlRuAVnAiQUEgrJOvmvfXuWWAA==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "deploy",
+              "at": "2026-12-31T00:00:02Z",
+              "data": {
+                "target": "production"
+              },
+              "previous_receipt": null,
+              "id": "7df5db3c958ff4bb03ff2a3c96c3fb146ea48799afe48f7defd805151de97cb3",
+              "signature_ed25519": "/vRUTRr9Ih6xiaADu5TWgxlIn8k7mvqSxdLtAVM0MM+IqeEOD9p3R6RreluNbiSMoN7gu5ToHMJJHYDW8kiWBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "decide",
+              "at": "2026-12-31T00:00:01Z",
+              "data": {
+                "action": "deploy"
+              },
+              "previous_receipt": null,
+              "id": "e2a00b24c04ce9cea5b2bc62240154dcd5ea319253910827c5973ae29094360f",
+              "signature_ed25519": "Z113zSSo/RyuuzePKVZMGw7UKd4AO/E3dVbQpB+dbf80SpGoeDTA4WlY1tr4jgWYxK+9OW0/yKXahSJg2fyUBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40"
+          }
+        ],
+        "links": [
+          {
+            "from": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7",
+            "to": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "step_name": "decide",
+            "sequence": 1
+          },
+          {
+            "from": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "to": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5",
+            "step_name": "deploy",
+            "sequence": 2
+          }
+        ],
+        "chain_id": "b1d0e71c9241bde0ae0d6cdbe3e8692f53886a04da0b96dbe5b088a360653367"
+      },
+      "verify": {
+        "ok": false
+      }
+    },
+    {
+      "name": "chain-broken-link",
+      "description": "Link from field tampered \u2014 must fail",
+      "input": {
+        "schema": "arkhe-chain/v1",
+        "v": 1,
+        "created_at": "2027-01-02T15:08:49Z",
+        "workflow_id": "test-workflow",
+        "workflow_metadata": {},
+        "bundles": [
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "read",
+              "at": "2026-12-31T00:00:00Z",
+              "data": {
+                "file": "config.yaml"
+              },
+              "previous_receipt": null,
+              "id": "c6b04cdc3edc12d2111ffd89aa4a0fa384cc245f531e5f5616d33de08537b978",
+              "signature_ed25519": "ESPPIlME7/LSgMYNUHkCCZ8OKv9QLK0PL3y+8yh9q7yTKSa7YnOk3Ca+VeR5NlRuAVnAiQUEgrJOvmvfXuWWAA==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "ccc6383621ab760665a2b823e01c313b01162e34173dc479840b54d7cec67cb7"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "decide",
+              "at": "2026-12-31T00:00:01Z",
+              "data": {
+                "action": "deploy"
+              },
+              "previous_receipt": null,
+              "id": "e2a00b24c04ce9cea5b2bc62240154dcd5ea319253910827c5973ae29094360f",
+              "signature_ed25519": "Z113zSSo/RyuuzePKVZMGw7UKd4AO/E3dVbQpB+dbf80SpGoeDTA4WlY1tr4jgWYxK+9OW0/yKXahSJg2fyUBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40"
+          },
+          {
+            "v": 1,
+            "schema": "arkhe-bundle/v1",
+            "receipt": {
+              "v": 1,
+              "actor": "test-actor",
+              "actor_key_id": "34750f98bd59fcfc",
+              "action": "deploy",
+              "at": "2026-12-31T00:00:02Z",
+              "data": {
+                "target": "production"
+              },
+              "previous_receipt": null,
+              "id": "7df5db3c958ff4bb03ff2a3c96c3fb146ea48799afe48f7defd805151de97cb3",
+              "signature_ed25519": "/vRUTRr9Ih6xiaADu5TWgxlIn8k7mvqSxdLtAVM0MM+IqeEOD9p3R6RreluNbiSMoN7gu5ToHMJJHYDW8kiWBQ==",
+              "signature_ml_dsa_87": ""
+            },
+            "actor_pubkey_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiojj3XQJ8ZX9UtstPLpdcspnCb8dlBIb83SIAbQPb1w=\n-----END PUBLIC KEY-----\n",
+            "witnesses": [],
+            "anchors": [],
+            "created_at": "2027-01-02T15:08:49Z",
+            "bundle_id": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5"
+          }
+        ],
+        "links": [
+          {
+            "from": "0000000000000000000000000000000000000000000000000000000000000000",
+            "to": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "step_name": "decide",
+            "sequence": 1
+          },
+          {
+            "from": "01eff93064a50ab48d107d307e3df9ac63d6f2be528127f2f5fef43bc1266d40",
+            "to": "7fc3b91569fda5dad368f246eb34448a7a316024dfab515c215fd90e79dff4e5",
+            "step_name": "deploy",
+            "sequence": 2
+          }
+        ],
+        "chain_id": "b1d0e71c9241bde0ae0d6cdbe3e8692f53886a04da0b96dbe5b088a360653367"
+      },
+      "verify": {
+        "ok": false
+      }
+    }
+  ]
+}
