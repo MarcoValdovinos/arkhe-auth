@@ -1,0 +1,438 @@
+<section anchor="arkhe-receipt-protocol-version-1-arp-1"><name>Arkhe Receipt Protocol, Version 1 (ARP-1)</name>
+
+<t><strong>Document</strong>: draft-valdovinos-arkhe-receipt-00
+<strong>Status</strong>: Draft (pre-IETF)
+<strong>Version</strong>: 1.0.0
+<strong>Date</strong>: 2026-12-31
+<strong>Author</strong>: Marco Antonio Rojas Valdovinos
+<strong>Contact</strong>: marco.a.rojas.v@hotmail.com
+<strong>Reference impl</strong>: https://github.com/MarcoValdovinos/arkhe-auth
+<strong>License</strong>: CC BY 4.0 (spec) / MIT (code)</t>
+
+<section anchor="abstract"><name>Abstract</name>
+
+<t>ARP-1 defines a cryptographic protocol for portable, offline-verifiable
+receipts of actions performed by autonomous agents. A receipt states:
+<em>this key signed this action, on this data, at this time, as step N of
+this chain.</em> Receipts can be bundled, witnessed, and anchored to public
+channels (GitHub, Bitcoin) with no centralized party for verification.</t>
+
+</section>
+<section anchor="status-of-this-memo"><name>Status of This Memo</name>
+
+<t>This is a draft specification. It is not yet an IETF RFC. Implementations
+SHOULD validate against specs/test-vectors/. Feedback via GitHub issues.</t>
+
+</section>
+<section anchor="introduction"><name>1. Introduction</name>
+
+<section anchor="problem"><name>1.1 Problem</name>
+
+<t>AI agent frameworks lack a standard for proving what an agent did.
+Existing logs (LangChain callback logs, AutoGen transcripts, CrewAI
+memory) are mutable, non-portable, and not externally timestamped.</t>
+
+</section>
+<section anchor="scope"><name>1.2 Scope</name>
+
+<t>ARP-1 specifies:
+- Wire format for receipts, witnesses, bundles, chains
+- Canonicalization and hash computation
+- Signature scheme (Ed25519 required, ML-DSA-87 optional)
+- Verification algorithms (deterministic, offline-capable)
+- Optional anchoring to public channels</t>
+
+<t>ARP-1 does NOT specify:
+- Proof that an action occurred (only that a key claimed it)
+- Proof that a key is bound to a human identity
+- Prevention of collusion among signers
+- Prevention of key theft</t>
+
+</section>
+<section anchor="prior-art"><name>1.3 Prior Art</name>
+
+<texttable>
+      <ttcol align='left'>Protocol</ttcol>
+      <ttcol align='left'>Relation</ttcol>
+      <c>RFC 6962 (CT)</c>
+      <c>Merkle log; ARP-1 uses linear chains</c>
+      <c>RFC 7515 (JWS)</c>
+      <c>Signed JSON; ARP-1 simpler, agent-specific</c>
+      <c>RFC 8785 (JCS)</c>
+      <c>Canonical JSON; ARP-1 compatible</c>
+      <c>RFC 8032 (Ed25519)</c>
+      <c>Default signature algorithm</c>
+      <c>NIST FIPS 204 (ML-DSA)</c>
+      <c>Optional post-quantum signature</c>
+      <c>Sigstore</c>
+      <c>Witness model</c>
+      <c>OpenTimestamps</c>
+      <c>Bitcoin anchor (optional)</c>
+</texttable>
+
+</section>
+</section>
+<section anchor="conventions"><name>2. Conventions</name>
+
+<section anchor="requirements-language"><name>2.1 Requirements Language</name>
+
+<t>MUST, MUST NOT, REQUIRED, SHALL, SHOULD, SHOULD NOT, MAY per RFC 2119.</t>
+
+</section>
+<section anchor="terminology"><name>2.2 Terminology</name>
+
+<t><list style="symbols">
+  <t>Actor: agent or human identified by an Ed25519 public key</t>
+  <t>Action: verb describing what happened</t>
+  <t>Receipt: signed record of one action</t>
+  <t>Witness: independent signature over a receipt id</t>
+  <t>Bundle: receipt + witnesses + anchors, self-contained</t>
+  <t>Chain: ordered list of bundles + links for a multi-step workflow</t>
+  <t>Anchor: external immutable reference (GitHub, Bitcoin)</t>
+</list></t>
+
+</section>
+</section>
+<section anchor="data-model"><name>3. Data Model</name>
+
+<section anchor="receipt"><name>3.1 Receipt</name>
+
+<figure><artwork><![CDATA[
+{
+  "v": 1,
+  "actor": "claude-code@mymachine",
+  "actor_key_id": "ab12cd34ef567890",
+  "action": "deploy",
+  "at": "2026-12-31T12:00:00Z",
+  "data": { "target": "production", "sha": "abc123" },
+  "previous_receipt": "<sha256-hex>|null",
+  "id": "<sha256-hex>",
+  "signature_ed25519": "<base64>",
+  "signature_ml_dsa_87": "<base64>|"
+}
+]]></artwork></figure>
+
+<t>Signed fields: v, actor, actor_key_id, action, at, data, previous_receipt.
+Unsigned: id, signature_ed25519, signature_ml_dsa_87.</t>
+
+</section>
+<section anchor="witness"><name>3.2 Witness</name>
+
+<figure><artwork><![CDATA[
+{
+  "v": 1,
+  "witness_id": "acme-compliance",
+  "witness_key_id": "fedcba9876543210",
+  "receipt_id": "<sha256-hex>",
+  "witnessed_at": "2026-12-31T12:01:00Z",
+  "note": "witnessed by acme",
+  "signature": "<base64>",
+  "witness_pubkey_pem": "-----BEGIN PUBLIC KEY-----..."
+}
+]]></artwork></figure>
+
+</section>
+<section anchor="bundle"><name>3.3 Bundle</name>
+
+<figure><artwork><![CDATA[
+{
+  "v": 1,
+  "schema": "arkhe-bundle/v1",
+  "created_at": "...",
+  "receipt": { /* Receipt */ },
+  "actor_pubkey_pem": "...",
+  "witnesses": [ /* Witness */ ],
+  "anchors": [ { "kind": "github", "commit_sha": "...", "commit_url": "...", "anchored_at": "..." } ],
+  "bundle_id": "<sha256-hex>"
+}
+]]></artwork></figure>
+
+</section>
+<section anchor="chain"><name>3.4 Chain</name>
+
+<figure><artwork><![CDATA[
+{
+  "schema": "arkhe-chain/v1",
+  "v": 1,
+  "created_at": "...",
+  "workflow_id": "deploy/pr-42",
+  "workflow_metadata": {},
+  "bundles": [ /* Bundle */ ],
+  "links": [ { "from": "<id>", "to": "<id>", "step_name": "deploy", "sequence": 1 } ],
+  "chain_id": "<sha256-hex>"
+}
+]]></artwork></figure>
+
+</section>
+</section>
+<section anchor="canonical-form"><name>4. Canonical Form</name>
+
+<section anchor="json-canonicalization"><name>4.1 JSON Canonicalization</name>
+
+<figure><artwork><![CDATA[
+json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+]]></artwork></figure>
+
+<t>Compatible with RFC 8785 for the field types used in ARP-1.</t>
+
+</section>
+<section anchor="hash"><name>4.2 Hash</name>
+
+<t>SHA-256 (FIPS 180-4). All <spanx style="verb">&lt;sha256-hex&gt;</spanx> fields are lowercase 64-char hex.</t>
+
+</section>
+<section anchor="signatures"><name>4.3 Signatures</name>
+
+<t><list style="symbols">
+  <t>Ed25519 (RFC 8032) REQUIRED. 64 bytes, base64.</t>
+  <t>ML-DSA-87 (FIPS 204) OPTIONAL. 4627 bytes, base64.</t>
+</list></t>
+
+</section>
+</section>
+<section anchor="verification"><name>5. Verification</name>
+
+<section anchor="verifyreceiptreceipt-actorpubkey"><name>5.1 verify_receipt(receipt, actor_pubkey)</name>
+
+<figure><artwork><![CDATA[
+1. Check receipt["v"] == 1
+2. body = {k: receipt[k] for k in SIGNED_FIELDS}
+3. id = sha256(canonical(body))
+   if id != receipt["id"]: return (False, "id mismatch")
+4. if receipt["actor_key_id"] != key_id(actor_pubkey):
+   return (False, "actor_key_id does not match pubkey")
+5. sig = base64_decode(receipt["signature_ed25519"])
+   if not ed25519_verify(actor_pubkey, canonical(body), sig):
+   return (False, "ed25519 signature invalid")
+6. return (True, "")
+]]></artwork></figure>
+
+<t>Fail-closed: any exception returns (False, reason).</t>
+
+</section>
+<section anchor="verifywitnessatt-witnesspubkey"><name>5.2 verify_witness(att, witness_pubkey)</name>
+
+<t>Same as 5.1 for fields: v, witness_id, witness_key_id, receipt_id,
+witnessed_at, note. Signature at <spanx style="verb">att["signature"]</spanx>.
+The witness receipt_id binding is verified by caller (5.3).</t>
+
+</section>
+<section anchor="verifybundlebundle-offlinefalse"><name>5.3 verify_bundle(bundle, offline=False)</name>
+
+<figure><artwork><![CDATA[
+1. Check schema == "arkhe-bundle/v1"
+2. bundle_id == sha256(canonical(bundle without bundle_id))
+3. Parse actor_pubkey_pem
+4. verify_receipt(bundle["receipt"], actor_pubkey)
+5. For each witness in bundle["witnesses"]:
+   - verify_witness(witness, witness_pubkey)
+   - check witness["receipt_id"] == bundle["receipt"]["id"]
+6. If not offline: re-fetch anchors
+7. Return VerifyReport(ok=True, checks=[...])
+]]></artwork></figure>
+
+</section>
+<section anchor="verifychainchain-offlinefalse"><name>5.4 verify_chain(chain, offline=False)</name>
+
+<figure><artwork><![CDATA[
+1. Check schema == "arkhe-chain/v1"
+2. chain_id == sha256(canonical(chain without chain_id))
+3. For each bundle: verify_bundle(bundle, offline)
+4. For each link:
+   - link["from"] == bundles[i]["bundle_id"]
+   - link["to"] == bundles[i+1]["bundle_id"]
+5. Return ChainReport(ok, checks)
+]]></artwork></figure>
+
+</section>
+</section>
+<section anchor="anchoring"><name>6. Anchoring</name>
+
+<section anchor="github-anchor"><name>6.1 GitHub anchor</name>
+
+<figure><artwork><![CDATA[
+{ "kind": "github", "commit_sha": "<40-hex>",
+  "commit_url": "https://github.com/owner/repo/commit/<sha>",
+  "anchored_at": "..." }
+]]></artwork></figure>
+
+<t>Artifact stored at a path in a public GitHub repo, committed. Commit
+timestamp is the anchor.</t>
+
+</section>
+<section anchor="bitcoin-anchor-opentimestamps"><name>6.2 Bitcoin anchor (OpenTimestamps)</name>
+
+<figure><artwork><![CDATA[
+{ "kind": "bitcoin-ots", "ots_b64": "<base64 .ots proof>",
+  "artifact_sha256": "<sha256-hex>", "anchored_at": "...",
+  "confirmed": false }
+]]></artwork></figure>
+
+<t>When confirmed in a Bitcoin block, confirmed=true and block height is
+recoverable from the proof.</t>
+
+</section>
+</section>
+<section anchor="test-vectors"><name>7. Test Vectors</name>
+
+<t>See specs/test-vectors/. Format:</t>
+
+<figure><artwork><![CDATA[
+{
+  "arp": 1,
+  "type": "receipt|bundle|chain",
+  "vectors": [
+    { "name": "...", "description": "...", "input": {...},
+      "output": {...}, "verify": { "ok": true|false, "reason_contains": "..." } }
+  ]
+}
+]]></artwork></figure>
+
+<t>Deterministic seeds (for reproducibility):
+- actor:    0x01 * 32
+- witness1: 0x02 * 32
+- witness2: 0x03 * 32</t>
+
+<t>Any implementation MUST pass all vectors.</t>
+
+</section>
+<section anchor="security-considerations"><name>8. Security Considerations</name>
+
+<section anchor="what-arp-1-proves"><name>8.1 What ARP-1 proves</name>
+
+<t><list style="symbols">
+  <t>Integrity: bytes not modified after signing</t>
+  <t>Order: previous_receipt links receipts into a chain</t>
+  <t>Time: <spanx style="verb">at</spanx> chosen by actor; external anchors fix it further</t>
+  <t>Attribution: a specific public key signed the receipt</t>
+</list></t>
+
+</section>
+<section anchor="what-arp-1-does-not-prove"><name>8.2 What ARP-1 does NOT prove</name>
+
+<t><list style="symbols">
+  <t>That the action occurred</t>
+  <t>That the key is a human identity</t>
+  <t>Absence of collusion among signers</t>
+  <t>Absence of key theft</t>
+  <t>Truth of data contents</t>
+</list></t>
+
+</section>
+<section anchor="threat-model"><name>8.3 Threat model</name>
+
+<texttable>
+      <ttcol align='left'>Attack</ttcol>
+      <ttcol align='left'>Detection</ttcol>
+      <c>Modify data after signing</c>
+      <c>id mismatch</c>
+      <c>Swap signature</c>
+      <c>Ed25519 verify fails</c>
+      <c>Forge previous_receipt</c>
+      <c>chain break</c>
+      <c>Add witness</c>
+      <c>witness sig fails</c>
+      <c>Re-anchor to different commit</c>
+      <c>GitHub commit immutable</c>
+      <c>Fake Bitcoin anchor</c>
+      <c>ots verify fails</c>
+      <c>Replay old receipt</c>
+      <c>at + previous_receipt</c>
+      <c>Corrupt bundle</c>
+      <c>bundle_id mismatch</c>
+      <c>Drop bundle from chain</c>
+      <c>links_count mismatch</c>
+</texttable>
+
+</section>
+<section anchor="known-limitations"><name>8.4 Known limitations</name>
+
+<t><list style="symbols">
+  <t>No threshold signatures (single sig per receipt)</t>
+  <t>No key revocation (key_id static)</t>
+  <t>No key rotation</t>
+  <t>No selective disclosure</t>
+  <t>Chains are linear (no DAG)</t>
+</list></t>
+
+<t>Candidates for ARP-2.</t>
+
+</section>
+</section>
+<section anchor="iana-considerations"><name>9. IANA Considerations</name>
+
+<section anchor="media-types"><name>9.1 Media types</name>
+
+<t><list style="symbols">
+  <t>application/arkhe-receipt+json</t>
+  <t>application/arkhe-witness+json</t>
+  <t>application/arkhe-bundle+json</t>
+  <t>application/arkhe-chain+json</t>
+</list></t>
+
+</section>
+<section anchor="algorithm-ids"><name>9.2 Algorithm IDs</name>
+
+<t><list style="symbols">
+  <t>ed25519-arkhe-v1</t>
+  <t>ml-dsa-87-arkhe-v1</t>
+</list></t>
+
+</section>
+<section anchor="schema-registry"><name>9.3 Schema registry</name>
+
+<t>https://arkhe.dev/schema/v1/ (planned)</t>
+
+</section>
+</section>
+<section anchor="references"><name>10. References</name>
+
+<section anchor="normative"><name>Normative</name>
+
+<t><list style="symbols">
+  <t>RFC 2119 (Requirements Language)</t>
+  <t>RFC 3339 (Date and Time)</t>
+  <t>RFC 8032 (Ed25519)</t>
+  <t>RFC 8785 (JSON Canonicalization)</t>
+  <t>FIPS 180-4 (SHA-256)</t>
+  <t>NIST FIPS 204 (ML-DSA)</t>
+  <t>OpenTimestamps https://opentimestamps.org/</t>
+</list></t>
+
+</section>
+<section anchor="informative"><name>Informative</name>
+
+<t><list style="symbols">
+  <t>RFC 6962 (Certificate Transparency)</t>
+  <t>RFC 7515 (JWS)</t>
+  <t>Sigstore https://www.sigstore.dev/</t>
+</list></t>
+
+</section>
+</section>
+<section anchor="appendix-a-reference-implementation"><name>Appendix A: Reference Implementation</name>
+
+<t>https://github.com/MarcoValdovinos/arkhe-auth</t>
+
+<t><list style="symbols">
+  <t>core/receipt.py — Receipt, sign_action, verify_receipt</t>
+  <t>core/witness.py — Witness attestation</t>
+  <t>core/bundle.py — Bundle create + verify</t>
+  <t>core/chain.py — Chain create + verify</t>
+  <t>api/anchor.py — GitHub anchor</t>
+  <t>api/anchor_bitcoin.py — Bitcoin anchor (OTS)</t>
+</list></t>
+
+</section>
+<section anchor="appendix-b-test-vector-format"><name>Appendix B: Test Vector Format</name>
+
+<figure><artwork><![CDATA[
+specs/test-vectors/
+├── receipts.json
+├── bundles.json
+├── chains.json
+├── gen.py       (generator)
+└── validate.py  (validator)
+]]></artwork></figure>
+</section>
+</section>
