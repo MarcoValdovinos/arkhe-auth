@@ -24,8 +24,10 @@ def _load(name: str) -> dict:
     return json.loads((Path(__file__).resolve().parent / name).read_text())
 
 
-def _priv(seed_hex: str) -> Ed25519PrivateKey:
-    return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(seed_hex))
+def _priv(seed) -> Ed25519PrivateKey:
+    if isinstance(seed, str):
+        return Ed25519PrivateKey.from_private_bytes(bytes.fromhex(seed))
+    return Ed25519PrivateKey.from_private_bytes(bytes(seed))
 
 
 def _pub_pem(priv) -> str:
@@ -57,7 +59,7 @@ def check_receipts():
         else:
             # verify negative case
             inp = v["input"]
-            actor = _priv(bytes([0x01] * 32))
+            actor = _priv("01" * 32)
             ok, reason = verify_receipt(inp, actor.public_key())
             assert not ok, f"{name}: expected fail, got ok"
             rc = v["verify"].get("reason_contains")
